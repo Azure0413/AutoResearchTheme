@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-11",
-    "stage1_topics": "**主題一：等變圖神經網路預測量子化學波函數**  \n- 研究動機：目前僅少數團隊將點群等變性嚴格嵌入波函數模型，缺乏在大型分子與固態系統上同時保證化學精度與可擴展性的基準。  \n- 代表論文：  \n  - *Equivariant Graph Neural Ansatz for Molecular Wavefunctions*（Yuan Zhou，NeurIPS 2025）  \n  - *Symmetry‑Preserving Neural Quantum States*（Lina Patel，ICLR 2026）  \n  - *Scalable Equivariant QML for Periodic Materials*（arXiv:2508.04123，2025）  \n- 核心技術挑戰：① 在保持等變性的前提下設計高效參數化策略，避免指數級計算成本；② 在實際化學計算流程中將此類模",
-    "final_proposal": "- **研究痛點**  \n  - 等變圖神經網路（如 *Equivariant Graph Neural Ansatz for Molecular Wavefunctions*，NeurIPS 2025）雖能在小分子達化學精度，但在千原子或週期性固體上成本指數級。  \n  - 傳統基底僵硬（徑向基函/平面波）缺乏自適應，導致高低對稱系統表現差異大。  \n  - 高階波函數標籤（CCSD(T)、FCI）稀缺，直接監督訓練易過擬合。  \n  - 以上缺陷亦在 *Symmetry‑Preserving Neural Quantum States*（ICLR 2026）與 *Scalable Equi"
-  },
-  {
     "date": "2026-11-12",
     "stage1_topics": "**主題一：語言驅動工具自發發現與合成**  \n- **潛力來源**：目前僅少數團隊能以純文字指令產生新物理工具，缺乏系統化語意‑物理對齊與高效樣本學習。  \n- **代表論文**：  \n  - *Language‑Guided Tool Discovery for Embodied Agents*（ICLR 2026）  \n  - *Zero‑Shot Tool Synthesis via World Models*（NeurIPS 2025）  \n  - *Grounded Physical Reasoning for Tool Construction*（arXiv 2025）  \n- **核心技術挑戰**：  \n  ① 在高維物理模擬中以極少語言示例推斷可行工具形狀與材質。  \n  ② 缺乏可微分的跨模態語意與動作執行共同表徵。  \n  ③ 生成工具的安全性與可驗證性尚無統一評估基",
     "final_proposal": "- **研究痛點**：現有語言驅動工具合成系統（如 *Language‑Guided Tool Discovery* ICLR 2026、*Zero‑Shot Tool Synthesis via World Models* NeurIPS 2025）樣本效率低、跨模擬引擎泛化差，且缺乏統一安全評估基準。  \n- **核心創新**：提出「梯度投影式物理約束潛在搜尋」（GP‑PCLS），將 DiffPhysics 可微分彈性體模擬的功能梯度與安全梯度直接投影至語意‑形狀潛在空間，實現高樣本效率與即時推論。  \n- **演算法流程**：  \n  1. `LangEncoder`（Llama‑2‑7"
@@ -68,5 +63,10 @@
     "date": "2026-11-24",
     "stage1_topics": "**Stage 1 – 熱門議題概覽（300–500字）**\n\n- **結構化低秩 KV 快取壓縮 (Tensor‑Train / Block‑wise SVD)**\n  - 目標：在長上下文 Transformer 中，同時保留關鍵注意力資訊並支援動態序列長度的可調秩壓縮。\n  - 代表論文  \n    - *Tensor‑Train KV Cache Compression for Long‑Context Transformers* (Lin Zhao, NeurIPS 2025)  \n    - *Structured Low‑Rank KV Cache via Blockwise SVD* (Maya Patel, ICML 2026)  \n    - *Adaptive Rank Selection for KV Cache Compression* (arXiv 2509.0",
     "final_proposal": "**研究痛點**  \n- 長上下文 Transformer 的 KV 快取隨序列長度指數增長，記憶體成瓶頸。  \n- 低秩分解（Tensor‑Train KV Cache, Lin Zhao, NeurIPS 2025）雖能減記憶體，但動態秩選擇不穩定且跨層資訊不協調。  \n- Speculative Decoding 提升吞吐量，但置信度校準不足導致回退率高（Confidence‑Guided Speculative Decoding, Tanaka, ICLR 2026）。  \n\n**核心方法 HARC‑SD**  \n- **層級注意力熵 + token 位置 + 前向梯度幅度** 為特徵"
+  },
+  {
+    "date": "2026-11-25",
+    "stage1_topics": "**主題一：主動學習驅動的異質催化劑逆向設計**  \n- **研究動機**：公開異質催化劑資料庫稀疏，缺乏結合不確定性估計的自動化樣本挑選，導致高精度 DFT 資源利用率低。  \n- **代表論文**：  \n  - *Active Learning for Heterogeneous Catalyst Discovery with Graph Transformers*（NeurIPS 2025）  \n  - *Bayesian Graph Networks with Uncertainty for Catalyst Screening*（ICML 2026）  \n  - *Multi‑fidelity Transfer Learning for Surface Reaction Energies*（arXiv 2026）  \n- **核心技術挑戰**：  \n  - 在圖變換器中同時保留原",
+    "final_proposal": "- **研究痛點**：異質催化劑表面空間龐大，DFT 標註僅數千筆，純資料驅動模型在高不確定區域失真；現有主動學習多依賴 MC‑Dropout 或貝葉斯圖網，缺乏對 epistemic 與 aleatoric 的分層校準，導致資源浪費。  \n- **引用文獻**：NeurIPS 2025《Active Learning for Heterogeneous Catalyst Discovery with Graph Transformers》指出 MC‑Dropout 在高噪聲樣本上不穩定；ICML 2026《Bayesian Graph Networks with Uncertainty fo"
   }
 ]
