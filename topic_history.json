@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-12",
-    "stage1_topics": "**主題一：語言驅動工具自發發現與合成**  \n- **潛力來源**：目前僅少數團隊能以純文字指令產生新物理工具，缺乏系統化語意‑物理對齊與高效樣本學習。  \n- **代表論文**：  \n  - *Language‑Guided Tool Discovery for Embodied Agents*（ICLR 2026）  \n  - *Zero‑Shot Tool Synthesis via World Models*（NeurIPS 2025）  \n  - *Grounded Physical Reasoning for Tool Construction*（arXiv 2025）  \n- **核心技術挑戰**：  \n  ① 在高維物理模擬中以極少語言示例推斷可行工具形狀與材質。  \n  ② 缺乏可微分的跨模態語意與動作執行共同表徵。  \n  ③ 生成工具的安全性與可驗證性尚無統一評估基",
-    "final_proposal": "- **研究痛點**：現有語言驅動工具合成系統（如 *Language‑Guided Tool Discovery* ICLR 2026、*Zero‑Shot Tool Synthesis via World Models* NeurIPS 2025）樣本效率低、跨模擬引擎泛化差，且缺乏統一安全評估基準。  \n- **核心創新**：提出「梯度投影式物理約束潛在搜尋」（GP‑PCLS），將 DiffPhysics 可微分彈性體模擬的功能梯度與安全梯度直接投影至語意‑形狀潛在空間，實現高樣本效率與即時推論。  \n- **演算法流程**：  \n  1. `LangEncoder`（Llama‑2‑7"
-  },
-  {
     "date": "2026-11-13",
     "stage1_topics": "**結構化摘要（約 400 字）**\n\n- **主題一：Empowerment‑驅動的多代理自發通訊**  \n  - *關鍵點*：現有多聚焦於單一代理的資訊增益，缺乏對「控制自身未來狀態的能力」(empowerment) 的系統化研究，難以直接產生語意化自發通訊協議。  \n  - *代表論文*：  \n    - *Empowerment‑Driven Emergent Communication in Multi‑Agent Reinforcement Learning*（Yuan Chen，ICLR 2026）  \n    - *Variational Empowerment for Cooperative Exploration*（Lina Wang，NeurIPS 2025）  \n    - *Information‑Theoretic Intrinsic Rewards for D",
     "final_proposal": "- **研究痛點**：多代理在高維視覺環境需自發語意通訊；現有 empowerment 方法不穩定，對比式動力學未結合，樣本效率低。  \n- **核心框架**：雙層變分‑對比式 Empowerment (DVCE)，同時估算即時潛變量 `z` 與長期潛變量 `w`，形成兩層 KL 下界，並以對比式潛在動力學校正 `c_t` 修正 `z`。  \n- **資訊瓶頸**：訊息 `msg_i` 透過高斯重參數化抽樣，加入 KL 正則 `L_ib`，只保留對 empowerment 有貢獻的資訊，維持訊息維度 ≤16。  \n- **演算法流程**：觀測編碼 → 雙層變分估算 → 對比校正 → 訊息產生 "
@@ -68,5 +63,10 @@
     "date": "2026-11-25",
     "stage1_topics": "**主題一：主動學習驅動的異質催化劑逆向設計**  \n- **研究動機**：公開異質催化劑資料庫稀疏，缺乏結合不確定性估計的自動化樣本挑選，導致高精度 DFT 資源利用率低。  \n- **代表論文**：  \n  - *Active Learning for Heterogeneous Catalyst Discovery with Graph Transformers*（NeurIPS 2025）  \n  - *Bayesian Graph Networks with Uncertainty for Catalyst Screening*（ICML 2026）  \n  - *Multi‑fidelity Transfer Learning for Surface Reaction Energies*（arXiv 2026）  \n- **核心技術挑戰**：  \n  - 在圖變換器中同時保留原",
     "final_proposal": "- **研究痛點**：異質催化劑表面空間龐大，DFT 標註僅數千筆，純資料驅動模型在高不確定區域失真；現有主動學習多依賴 MC‑Dropout 或貝葉斯圖網，缺乏對 epistemic 與 aleatoric 的分層校準，導致資源浪費。  \n- **引用文獻**：NeurIPS 2025《Active Learning for Heterogeneous Catalyst Discovery with Graph Transformers》指出 MC‑Dropout 在高噪聲樣本上不穩定；ICML 2026《Bayesian Graph Networks with Uncertainty fo"
+  },
+  {
+    "date": "2026-11-26",
+    "stage1_topics": "**階層式自我監督技能探索**  \n- 目前多數研究停留於單層目標空間，缺乏同時學習「子技能」與「高階任務」的結構化方法，研究人數不足千人。  \n- 代表工作：  \n  - *Hierarchical Intrinsic Motivation for Unsupervised Skill Discovery*（Yuan Li，ICLR 2025）  \n  - *Goal‑Conditioned Skill Trees via Self‑Supervised Goal Space Learning*（Mina Patel，NeurIPS 2025）  \n  - *Intrinsic Goal Embedding for Multi‑Level Reinforcement Learning*（Joon‑Ho Kim，arXiv:2509.01357，2025）  \n- 核心問題：  \n  - ",
+    "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 現有階層式自我監督技能（HIM、GC‑ST）假設子技能結束於固定步長，導致高噪聲或長程任務冗餘動作、成功率下降（Yuan Li, ICLR 2025；Mina Patel, NeurIPS 2025）。  \n  - 跨模態蒸餾僅對齊觀測特徵，未保證視覺、觸覺、力覺動力學一致，真實機器人易出現分布偏移（Hao Zhang, ICML 2026）。  \n  - 兩問題交叉放大：不準確的子技能結束會把錯誤時間邊界傳遞給多模態感測，導致真實環境不穩定。\n\n- **核心方法：AMHS‑CCD**  \n  - **BoundaryN"
   }
 ]
