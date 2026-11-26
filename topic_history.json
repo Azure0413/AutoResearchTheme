@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-13",
-    "stage1_topics": "**結構化摘要（約 400 字）**\n\n- **主題一：Empowerment‑驅動的多代理自發通訊**  \n  - *關鍵點*：現有多聚焦於單一代理的資訊增益，缺乏對「控制自身未來狀態的能力」(empowerment) 的系統化研究，難以直接產生語意化自發通訊協議。  \n  - *代表論文*：  \n    - *Empowerment‑Driven Emergent Communication in Multi‑Agent Reinforcement Learning*（Yuan Chen，ICLR 2026）  \n    - *Variational Empowerment for Cooperative Exploration*（Lina Wang，NeurIPS 2025）  \n    - *Information‑Theoretic Intrinsic Rewards for D",
-    "final_proposal": "- **研究痛點**：多代理在高維視覺環境需自發語意通訊；現有 empowerment 方法不穩定，對比式動力學未結合，樣本效率低。  \n- **核心框架**：雙層變分‑對比式 Empowerment (DVCE)，同時估算即時潛變量 `z` 與長期潛變量 `w`，形成兩層 KL 下界，並以對比式潛在動力學校正 `c_t` 修正 `z`。  \n- **資訊瓶頸**：訊息 `msg_i` 透過高斯重參數化抽樣，加入 KL 正則 `L_ib`，只保留對 empowerment 有貢獻的資訊，維持訊息維度 ≤16。  \n- **演算法流程**：觀測編碼 → 雙層變分估算 → 對比校正 → 訊息產生 "
-  },
-  {
     "date": "2026-11-14",
     "stage1_topics": "**主題一：延遲感知的即時路由與動態專家裁剪**  \n- **突破潛力**：現有 MoE 以吞吐量為唯一目標，忽略硬體延遲與功耗；邊緣即時服務需即時裁剪低貢獻專家、調整門檻。  \n- **代表論文**：  \n  - *Latency‑Aware Mixture of Experts for Real‑Time Inference* (ICLR 2025, arXiv:2502.04123)  \n  - *Dynamic Expert Pruning for Efficient MoE Deployment* (NeurIPS 2025, arXiv:2510.11208)  \n  - *Adaptive Compute Budgeting in Sparse Experts* (ICML 2026, arXiv:2605.06791)  \n- **核心技術問題**：  \n  - 設計可微延",
     "final_proposal": "**研究痛點與背景**  \n- 現有 MoE 研究多聚焦吞吐量，忽略即時延遲、功耗與專家老化。  \n- *Latency‑Aware MoE for Real‑Time Inference*（ICLR 2025）雖降低 P99 延遲，但僅考慮單次推論，缺乏跨時間專家生命周期管理。  \n- *Lifelong MoE with Expert Lifecycle Management*（ICML 2026）提供專家增刪，但未處理硬體資源波動與即時負載平衡，易在邊緣/雲混合部署中產生熱點。  \n- 因此，缺乏「即時延遲感知 + 動態專家裁剪 + 終身專家管理」的閉環系統。\n\n**核心研究方法 – L"
@@ -68,5 +63,10 @@
     "date": "2026-11-26",
     "stage1_topics": "**階層式自我監督技能探索**  \n- 目前多數研究停留於單層目標空間，缺乏同時學習「子技能」與「高階任務」的結構化方法，研究人數不足千人。  \n- 代表工作：  \n  - *Hierarchical Intrinsic Motivation for Unsupervised Skill Discovery*（Yuan Li，ICLR 2025）  \n  - *Goal‑Conditioned Skill Trees via Self‑Supervised Goal Space Learning*（Mina Patel，NeurIPS 2025）  \n  - *Intrinsic Goal Embedding for Multi‑Level Reinforcement Learning*（Joon‑Ho Kim，arXiv:2509.01357，2025）  \n- 核心問題：  \n  - ",
     "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 現有階層式自我監督技能（HIM、GC‑ST）假設子技能結束於固定步長，導致高噪聲或長程任務冗餘動作、成功率下降（Yuan Li, ICLR 2025；Mina Patel, NeurIPS 2025）。  \n  - 跨模態蒸餾僅對齊觀測特徵，未保證視覺、觸覺、力覺動力學一致，真實機器人易出現分布偏移（Hao Zhang, ICML 2026）。  \n  - 兩問題交叉放大：不準確的子技能結束會把錯誤時間邊界傳遞給多模態感測，導致真實環境不穩定。\n\n- **核心方法：AMHS‑CCD**  \n  - **BoundaryN"
+  },
+  {
+    "date": "2026-11-27",
+    "stage1_topics": "**Meta‑Curiosity 於跨任務探索**  \n- 研究人數不足千人，因大多數好奇心方法僅針對單一任務或固定環境。  \n- 代表論文：  \n  - *Meta‑Curiosity for Efficient Multi‑Task Exploration* (ICLR 2025)  \n  - *Adaptive Intrinsic Motivation via Meta‑Learned Information Gain* (NeurIPS 2025)  \n  - *Cross‑Task Curiosity Transfer* (arXiv:2603.01457, 2026)  \n- 核心問題：  \n  - 元學習階段同時學習「何時探索」與「探索何種資訊」的雙重內在獎勵，避免新任務過度保守或冒險。  \n  - 元參數穩定化與樣本效率受高維連續控制環境噪聲與非平穩性限制。  \n\n**安全",
+    "final_proposal": "**研究提案關鍵摘要（約 400 字）**\n\n- **痛點**  \n  - 現有元好奇心（*Meta‑Curiosity for Efficient Multi‑Task Exploration*, ICLR 2025）在高維、噪聲、非平穩環境下易過度保守或冒險。  \n  - 安全 Ensemble‑Disagreement（*Disagreement‑Driven Unsupervised RL for Safety‑Critical Robotics*, ICML 2026）未將分歧映射為風險上界，仍出現危險行為。  \n  - 雙層高斯過程（HB‑IR）計算 O(N³)，資源超出單卡 24"
   }
 ]
