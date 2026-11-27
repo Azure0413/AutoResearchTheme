@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-14",
-    "stage1_topics": "**主題一：延遲感知的即時路由與動態專家裁剪**  \n- **突破潛力**：現有 MoE 以吞吐量為唯一目標，忽略硬體延遲與功耗；邊緣即時服務需即時裁剪低貢獻專家、調整門檻。  \n- **代表論文**：  \n  - *Latency‑Aware Mixture of Experts for Real‑Time Inference* (ICLR 2025, arXiv:2502.04123)  \n  - *Dynamic Expert Pruning for Efficient MoE Deployment* (NeurIPS 2025, arXiv:2510.11208)  \n  - *Adaptive Compute Budgeting in Sparse Experts* (ICML 2026, arXiv:2605.06791)  \n- **核心技術問題**：  \n  - 設計可微延",
-    "final_proposal": "**研究痛點與背景**  \n- 現有 MoE 研究多聚焦吞吐量，忽略即時延遲、功耗與專家老化。  \n- *Latency‑Aware MoE for Real‑Time Inference*（ICLR 2025）雖降低 P99 延遲，但僅考慮單次推論，缺乏跨時間專家生命周期管理。  \n- *Lifelong MoE with Expert Lifecycle Management*（ICML 2026）提供專家增刪，但未處理硬體資源波動與即時負載平衡，易在邊緣/雲混合部署中產生熱點。  \n- 因此，缺乏「即時延遲感知 + 動態專家裁剪 + 終身專家管理」的閉環系統。\n\n**核心研究方法 – L"
-  },
-  {
     "date": "2026-11-15",
     "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：等變神經算子於演化領域的 PDE 求解**  \n  - **痛點**：現有算子假設固定幾何域，無法處理拓撲變化或動態網格，限制在流體、材料斷裂等真實模擬中的應用。  \n  - **代表工作**：  \n    - *Equivariant Neural Operators for Time‑Varying Domains*（ICLR 2026）  \n    - *Topo‑Equivariant Neural PDE Solvers*（NeurIPS 2025）  \n    - *Geometry‑Aware Neural Operators with Adaptive Mesh Equivariance*（arXiv:2504.01234，2025）  \n  - **核心技術問題**：  \n    - 在網格細化/重構時保持群等變性",
     "final_proposal": "**研究痛點與背景**  \n- 現實模擬中常見拓撕與拓撲變化，傳統神經算子（FNO、DeepONet）假設固定域，導致拓撲點誤差急升。  \n- 2026 ICLR《Equivariant Neural Operators for Time‑Varying Domains》支援光滑變形，拓撲一致率≈70%。  \n- 2025 NeurIPS《Topo‑Equivariant Neural PDE Solvers》加入拓撲同構訊息傳遞，一致率>90%，但圖同構成本高、訓練時間+30%。  \n- 仍缺低成本、等變且能保持拓撲的動態網格再參數化方案。\n\n**核心研究方法（TCMR）**  \n- **可"
@@ -68,5 +63,10 @@
     "date": "2026-11-27",
     "stage1_topics": "**Meta‑Curiosity 於跨任務探索**  \n- 研究人數不足千人，因大多數好奇心方法僅針對單一任務或固定環境。  \n- 代表論文：  \n  - *Meta‑Curiosity for Efficient Multi‑Task Exploration* (ICLR 2025)  \n  - *Adaptive Intrinsic Motivation via Meta‑Learned Information Gain* (NeurIPS 2025)  \n  - *Cross‑Task Curiosity Transfer* (arXiv:2603.01457, 2026)  \n- 核心問題：  \n  - 元學習階段同時學習「何時探索」與「探索何種資訊」的雙重內在獎勵，避免新任務過度保守或冒險。  \n  - 元參數穩定化與樣本效率受高維連續控制環境噪聲與非平穩性限制。  \n\n**安全",
     "final_proposal": "**研究提案關鍵摘要（約 400 字）**\n\n- **痛點**  \n  - 現有元好奇心（*Meta‑Curiosity for Efficient Multi‑Task Exploration*, ICLR 2025）在高維、噪聲、非平穩環境下易過度保守或冒險。  \n  - 安全 Ensemble‑Disagreement（*Disagreement‑Driven Unsupervised RL for Safety‑Critical Robotics*, ICML 2026）未將分歧映射為風險上界，仍出現危險行為。  \n  - 雙層高斯過程（HB‑IR）計算 O(N³)，資源超出單卡 24"
+  },
+  {
+    "date": "2026-11-28",
+    "stage1_topics": "**階層式稀疏專家路由 (Hierarchical MoE Routing)**\n- **潛力**：單層 top‑k 無法擴展至千萬專家；階層路由可在保持成本的同時支援超大規模模型。  \n- **代表論文**：  \n  - *Hierarchical Mixture of Experts for Scalable Language Modeling* (Lin Zhao, NeurIPS 2025)  \n  - *Multi‑Scale Routing in Sparse Transformers* (Maya Patel, ICLR 2026, arXiv:2603.04567)  \n  - *Deep Hierarchical Expert Selection with Adaptive Gates* (Carlos Mendes, ICML 2025, arXiv:2509.0123",
+    "final_proposal": "- **研究痛點**：現階層稀疏專家路由（如 *Hierarchical Mixture of Experts for Scalable Language Modeling*，Lin Zhao，NeurIPS 2025）雖能降低跨卡通信，但仍受門控不一致、負載不平衡與固定路由深度限制，導致單張 24‑48 GB GPU 上的計算冗餘與效能瓶頸；異構專家池（*Heterogeneous Expert Mixture for Vision‑Language Modeling*，arXiv 2025.1123）尚未成熟，MoE 多數僅使用 FFN，忽略 CNN、RNN、圖神經等結構優勢。\n\n- **"
   }
 ]
