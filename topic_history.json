@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-16",
-    "stage1_topics": "**主題一：動態因果圖推斷與可逆修復的後訓練資料毒化**  \n- 研究缺口：目前僅有零星工作將因果圖應用於後訓練毒化辨識，缺乏系統化「因果路徑」抽取與可逆修復流程，模型層級與資料子集尚未被充分探索。  \n- 代表論文：  \n  - *Causal Attribution of Post‑Training Data Poisoning in Large Language Models*（NeurIPS 2025）  \n  - *Repairing Poisoned Models via Counterfactual Fine‑Tuning*（ICLR 2026）  \n  - *Graphical Causal Inference for Data Poisoning Detection*（arXiv:2508.01234, 2025）  \n- 核心技術挑戰：  \n  - 在不重新訓練全模型的",
-    "final_proposal": "**研究痛點與背景**  \n- 大型語言模型後訓練易被少量惡意資料毒化，現有防禦多聚焦於全模型再訓練或單次反事實微調，資源受限時難快速恢復。  \n- *Causal Attribution of Post‑Training Data Poisoning*（NeurIPS 2025）證明可透過激活圖重建因果子圖定位毒化路徑，但僅一次性診斷。  \n- *Repairing Poisoned Models via Counterfactual Fine‑Tuning*（ICLR 2026）顯示局部微調有效，但未考慮毒化訊號在圖結構中的傳播，次級偏差仍可能殘留。  \n\n**核心方法 – CGAIR‑S"
-  },
-  {
     "date": "2026-11-17",
     "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：連續時間風險感知強化學習於能源系統與金融交易**  \n  - **研究動機**：能源電網與高頻金融市場的隨機動態尚缺乏以神經 SDE 為基礎的即時決策框架，競爭壁壘低，突破潛力大。  \n  - **代表論文**  \n    - *Stochastic Differential Reinforcement Learning for Energy Grid Management*（Yuan Liu，NeurIPS 2025）  \n    - *Continuous‑Time Policy Gradient via Neural SDEs*（Jae‑Hyun Kim，ICML 2026）  \n    - *Risk‑Sensitive Neural SDE Planning for Autonomous Vehicles*（Ananya ",
     "final_proposal": "- **研究痛點**：高維科學資料（天體模擬、單細胞 RNA‑seq）呈現非線性、隨機波動，傳統 CNF 會崩解；ICML 2025 的隨機 CNF 雖捕捉宏觀噪聲，但手工噪聲排程導致 ELBO 方差高、收斂慢；NeurIPS 2026 的 VR‑S‑CNF 用控制變量減方差，但噪聲仍全局固定。  \n- **核心創新**：提出 **RANS‑S‑CNF**，將離線強化學習代理與控制變量結合，於每 ODE 步即時決定噪聲標準差 `σ_i`，以最小化梯度方差並保持可逆性。  \n- **關鍵演算法**：  \n  1. 初始化漂移 `f_θ`、擴散 `g_θ`（與 Wang ICML 2025 同）。"
@@ -68,5 +63,10 @@
     "date": "2026-11-29",
     "stage1_topics": "**主題一：等變圖神經網路自動發現守恆律與隱藏對稱性**  \n- **研究動機**：現有等變 GNN 主要針對已知對稱性，缺乏從原始時空資料中自動辨識未知守恆律的框架，科學領域仍有大量未被探索的空間。  \n- **代表論文**  \n  - *Symmetry Discovery with Equivariant Graph Networks* (Lin Zhao, NeurIPS 2025, arXiv:2503.11245)  \n  - *Conservation Law Learning via Equivariant Message Passing* (Maya Patel, ICML 2026, arXiv:2601.07890)  \n  - *Hidden Rotational Invariance in Turbulent Flow Data* (Hiroshi Tanaka,",
     "final_proposal": "**結構化摘要（約 350 字）**\n\n- **研究痛點**  \n  - 目前等變圖神經網路（如 *Symmetry Discovery with Equivariant Graph Networks*）只能在已知對稱群下運作，缺乏自動辨識未知守恆律與隱藏對稱性的機制。  \n  - *Conservation Law Learning via Equivariant Message Passing* 雖加入全局守恆損失，但需完整能量、動量觀測，對部分可觀測或外部驅動系統無效。  \n  - 高分辨率時空圖導致記憶體與計算成本爆炸，單卡 24‑48 GB GPU 难以支撑。  \n  - *SymP"
+  },
+  {
+    "date": "2026-11-30",
+    "stage1_topics": "**主題一：分散式模型更新環境下的事後資料毒化可驗證追溯**  \n- 研究人數千人以下，聚焦單機 LLM，缺乏聯邦/多租戶更新場景的系統化追蹤機制。  \n- 代表論文：  \n  - *Provable Data Provenance for Post‑Training Poisoning in Federated LLMs*（Yuan Zhang，NeurIPS 2025）  \n  - *Secure Audit Trails for Model‑as‑a‑Service against Poisoned Fine‑Tuning*（Mina Patel，ICML 2026）  \n  - *Chain‑Verified Dataset Lineage for Large‑Scale Model Updates*（arXiv:2509.01457，2025）  \n- 核心技術問題：  \n  -",
+    "final_proposal": "**研究痛點與背景**  \n- 目前分散式模型更新追蹤（如 *Provable Data Provenance for Post‑Training Poisoning in Federated LLMs*，NeurIPS 2025）僅產生一次性 Merkle‑root，缺乏跨層細粒度驗證；證明大小 > 1 MB、驗證時間數秒。  \n- 水印定位與逆向修復（*Watermark‑Guided Attribution of Backdoor Triggers in Foundation Models*，ICLR 2025；*Dynamic Watermark Injection for Post‑"
   }
 ]
