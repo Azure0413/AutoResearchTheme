@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-17",
-    "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：連續時間風險感知強化學習於能源系統與金融交易**  \n  - **研究動機**：能源電網與高頻金融市場的隨機動態尚缺乏以神經 SDE 為基礎的即時決策框架，競爭壁壘低，突破潛力大。  \n  - **代表論文**  \n    - *Stochastic Differential Reinforcement Learning for Energy Grid Management*（Yuan Liu，NeurIPS 2025）  \n    - *Continuous‑Time Policy Gradient via Neural SDEs*（Jae‑Hyun Kim，ICML 2026）  \n    - *Risk‑Sensitive Neural SDE Planning for Autonomous Vehicles*（Ananya ",
-    "final_proposal": "- **研究痛點**：高維科學資料（天體模擬、單細胞 RNA‑seq）呈現非線性、隨機波動，傳統 CNF 會崩解；ICML 2025 的隨機 CNF 雖捕捉宏觀噪聲，但手工噪聲排程導致 ELBO 方差高、收斂慢；NeurIPS 2026 的 VR‑S‑CNF 用控制變量減方差，但噪聲仍全局固定。  \n- **核心創新**：提出 **RANS‑S‑CNF**，將離線強化學習代理與控制變量結合，於每 ODE 步即時決定噪聲標準差 `σ_i`，以最小化梯度方差並保持可逆性。  \n- **關鍵演算法**：  \n  1. 初始化漂移 `f_θ`、擴散 `g_θ`（與 Wang ICML 2025 同）。"
-  },
-  {
     "date": "2026-11-18",
     "stage1_topics": "- **圖神經網路驅動的自動電路抽取與驗證**  \n  - 目前缺乏能在億級參數模型中自動化、可驗證地抽取功能電路的系統，圖神經網路提供結構化搜尋與推理的可能。  \n  - 核心技術難題：如何在不產生過度密集圖的情況下構建可靠的 **activation graph**，並在大模型上保持計算可擴展；抽取得到的電路缺乏可操作的驗證方法，需設計基於干預的自動測試框架以證實功能正確性。  \n  - 代表論文：*Neural Circuit Discovery with Graph Neural Networks* (NeurIPS 2025)、*Automated Verification of Interpretable Circuits in Large Language Models* (ICLR 2026)、*Activation Graph Mining for Mechanistic",
     "final_proposal": "**研究摘要（300–500字）**\n\n- **痛點**  \n  - LLM 內部機制仍為「黑盒」；現有 *Neural Circuit Discovery with Graph Neural Networks*（NeurIPS 2025）與 *Automated Verification of Interpretable Circuits in Large Language Models*（ICLR 2026）依賴固定門檻產生的 activation graph，億級模型下圖過密，記憶與計算爆炸。  \n  - *Contrastive Sparse Coding for Multi‑Scal"
@@ -68,5 +63,10 @@
     "date": "2026-11-30",
     "stage1_topics": "**主題一：分散式模型更新環境下的事後資料毒化可驗證追溯**  \n- 研究人數千人以下，聚焦單機 LLM，缺乏聯邦/多租戶更新場景的系統化追蹤機制。  \n- 代表論文：  \n  - *Provable Data Provenance for Post‑Training Poisoning in Federated LLMs*（Yuan Zhang，NeurIPS 2025）  \n  - *Secure Audit Trails for Model‑as‑a‑Service against Poisoned Fine‑Tuning*（Mina Patel，ICML 2026）  \n  - *Chain‑Verified Dataset Lineage for Large‑Scale Model Updates*（arXiv:2509.01457，2025）  \n- 核心技術問題：  \n  -",
     "final_proposal": "**研究痛點與背景**  \n- 目前分散式模型更新追蹤（如 *Provable Data Provenance for Post‑Training Poisoning in Federated LLMs*，NeurIPS 2025）僅產生一次性 Merkle‑root，缺乏跨層細粒度驗證；證明大小 > 1 MB、驗證時間數秒。  \n- 水印定位與逆向修復（*Watermark‑Guided Attribution of Backdoor Triggers in Foundation Models*，ICLR 2025；*Dynamic Watermark Injection for Post‑"
+  },
+  {
+    "date": "2026-12-01",
+    "stage1_topics": "**主題一：隨機射擊 + Neural SDE 控制**  \n- 研究人數不足千人，因需同時解高階隨機微分方程與硬體安全約束，缺乏成熟基準。  \n- 代表論文：*Stochastic Shooting for Neural Control* (NeurIPS 2025), *Safety‑Constrained Neural SDE Controllers via Differentiable Sampling* (ICLR 2026), *Differentiable Stochastic Trajectory Optimization with Neural SDEs* (ICML 2025)。  \n- 核心挑戰：保持數值求解梯度穩定、滿足力矩上限與碰撞避免；高維控制空間下抽樣策略導致梯度方差過大。\n\n**主題二：自適應時間步長連續正規化流 (ACNF) 用於天體模擬**  \n- 研究",
+    "final_proposal": "**研究痛點與核心缺口**  \n- *Stochastic Shooting*（NeurIPS 2025）梯度方差大，6 DOF以上機械臂易違規。  \n- *Error‑Controlled Adaptive CNF*（ICLR 2026）雙階 RK 需兩次前向，單卡 24 GB 記憶體已逼近上限。  \n- 缺乏同時降低梯度方差、保持高效自適應步長且單卡可實作的安全控制框架。  \n\n**提出方法：Variance‑Reduced Adaptive Stochastic Shooting (VR‑ASS)**  \n- **控制變量**：同時抽樣主噪聲 `ξ` 與相關噪聲 `ζ`，計算梯度差 `∇"
   }
 ]
