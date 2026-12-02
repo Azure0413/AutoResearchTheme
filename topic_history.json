@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-19",
-    "stage1_topics": "**結構化摘要（約 400 字）**\n\n- **圖結構化狀態空間模型 (Graph‑Structured State‑Space Networks)**\n  - 目前 SSM 主要處理一維時間序列，缺乏圖拓撲內建支援，影響交通、電網、分子動力學等空間連結與長期依賴的預測。\n  - 代表論文：  \n    - *Graph Structured State Space Networks*（Jia‑Wei Lin，NeurIPS 2025）  \n    - *Sparse Graph‑SSM for Molecular Dynamics*（Mina Patel，ICLR 2026）  \n    - *Structured State Space for Spatio‑Temporal Graph Forecasting*（arXiv:2507.01342，2025）\n  - 核心問題  \n  ",
-    "final_proposal": "**動態稀疏自適應圖‑狀態空間模型（DSA‑GSSM）摘要**\n\n- **研究痛點**  \n  - 既有 Graph‑SSM（NeurIPS 2025）假設圖結構不變；  \n  - Sparse Graph‑SSM（ICLR 2026）在高稀疏比例下失去局部結構且缺乏自適應更新。  \n  - 需求：單卡 24‑48 GB GPU 上，O(N) 計算、拓撲自適應、理論穩定。\n\n- **核心創新**  \n  - **可微邊門控**：\\(g_{ij}^t = σ(w_g[h_i^t‖h_j^t]+b_g)\\) 產生稀疏掩碼 \\(G^t\\)。  \n  - **K‑hop 局部稀疏化**：保留每節點最近"
-  },
-  {
     "date": "2026-11-20",
     "stage1_topics": "**Stage 1 摘要（300–500字）**\n\n- **迭代式自我驗證回路**  \n  - 目標：讓模型在推理過程中自行產生驗證步驟，形成閉環回饋，提升自我修正能力。  \n  - 代表工作：  \n    - *Self‑Check: Iterative Self‑Verification for Reasoning in Large Language Models*（Yuan Chen，ICLR 2025）  \n    - *Recursive Self‑Consistency for Multi‑Step Reasoning*（Mina Patel，NeurIPS 2025）  \n    - *Bootstrapped Self‑Improvement via Model‑Generated Curriculum*（Jin‑Ho Lee，arXiv 2026）  \n  - 核心挑戰：",
     "final_proposal": "- **研究痛點**：Self‑Check（ICLR 2025）與 Recursive Self‑Consistency（NeurIPS 2025）在每次推理後固定多輪驗證，導致高置信度樣本仍被重複計算；可微分推理圖（NeurIPS 2025）與 Neural Symbolic Reasoning Graph（ICML 2026）在自然語句抽取上仍依賴手工規則，跨領域遷移成本高；目前驗證預算調度多為啟發式，缺乏理論保證。\n\n- **核心框架**：Adaptive Verification‑Graph Framework（AVGF）將語意推理圖與驗證預算動態耦合，實現「雙向回饋迴路」；只在必要時"
@@ -68,5 +63,10 @@
     "date": "2026-12-02",
     "stage1_topics": "**跨層稀疏自編碼器與動態基底分解（Stage 1）關鍵摘要**\n\n- **研究動機**  \n  - 目前稀疏自編碼器多局限於單層解碼，無法捕捉不同層共享的「超位置基底」(superposition)。  \n  - 跨層稀疏自編碼器若能學習動態基底，將直接揭露大型語言模型內部概念組合機制，具突破潛力。\n\n- **代表性論文**  \n  - *Cross‑Layer Sparse Autoencoders Reveal Superposition in Large Language Models* – ICLR 2026（Ananya Gupta 等）  \n  - *Dynamic Basis Sparse Autoencoding for Mechanistic Interpretability* – NeurIPS 2025（Wei Zhou 等）  \n  - *Superpositio",
     "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**：大型語言模型內部概念以超位置混疊，單層稀疏自編碼器無法揭露跨層共享；現有方法（ICLR 2026 Gupta 等、NeurIPS 2025 Zhou 等）雖能顯示跨層投影，但梯度不穩、基底混疊、缺乏一致性評估。  \n- **核心創新**：提出 Adaptive Orthogonal Hierarchical Sparse Autoencoder (AOH‑SAE)，結合自適應正交化與層次化跨層一致性正則，於單張 24‑48 GB GPU 上訓練 1.3 B 參數模型。  \n- **算法要點**：  \n  1. **Top‑k 稀疏投"
+  },
+  {
+    "date": "2026-12-03",
+    "stage1_topics": "**主題一：自適應連續時間狀態空間模型 (Adaptive Continuous‑Time SSM)**  \n- **突破潛力**：離散 SSM 仍假設等間距取樣，難以處理醫療、金融等不規則長序列；連續時間可微分框架尚處萌芽，需突破數值穩定與自適應離散化。  \n- **代表論文**：  \n  - *Neural Continuous‑Time State Space Models* (Lin Wu, ICLR 2025)  \n  - *Adaptive Discretized SSM for Irregularly Sampled Data* (Maya Patel, NeurIPS 2025)  \n  - *Hybrid SSM‑ODE for Multi‑Modal Healthcare Time Series* (Hiroshi Tanaka, arXiv 2603.01458, 2",
+    "final_proposal": "**研究提案關鍵摘要（約 400 字）**\n\n- **痛點**：醫療、生理、金融等時序資料常不規則取樣且長期缺失，傳統離散 SSM 會扭曲時間資訊，預測精度下降。  \n- **現有解法缺陷**：  \n  - *Neural Continuous‑Time SSM*（Lin Wu, ICLR 2025）與 *Adaptive Discretized SSM*（Maya Patel, NeurIPS 2025）雖使用可微分 ODE 求解器與自適應步長，但步長決策被動且高頻/長缺失段易產生不穩定特徵模態。  \n  - *Hybrid SSM‑ODE*（Hiroshi Tanaka, arXiv 26"
   }
 ]
