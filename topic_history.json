@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-20",
-    "stage1_topics": "**Stage 1 摘要（300–500字）**\n\n- **迭代式自我驗證回路**  \n  - 目標：讓模型在推理過程中自行產生驗證步驟，形成閉環回饋，提升自我修正能力。  \n  - 代表工作：  \n    - *Self‑Check: Iterative Self‑Verification for Reasoning in Large Language Models*（Yuan Chen，ICLR 2025）  \n    - *Recursive Self‑Consistency for Multi‑Step Reasoning*（Mina Patel，NeurIPS 2025）  \n    - *Bootstrapped Self‑Improvement via Model‑Generated Curriculum*（Jin‑Ho Lee，arXiv 2026）  \n  - 核心挑戰：",
-    "final_proposal": "- **研究痛點**：Self‑Check（ICLR 2025）與 Recursive Self‑Consistency（NeurIPS 2025）在每次推理後固定多輪驗證，導致高置信度樣本仍被重複計算；可微分推理圖（NeurIPS 2025）與 Neural Symbolic Reasoning Graph（ICML 2026）在自然語句抽取上仍依賴手工規則，跨領域遷移成本高；目前驗證預算調度多為啟發式，缺乏理論保證。\n\n- **核心框架**：Adaptive Verification‑Graph Framework（AVGF）將語意推理圖與驗證預算動態耦合，實現「雙向回饋迴路」；只在必要時"
-  },
-  {
     "date": "2026-11-21",
     "stage1_topics": "**階層式物件中心世界模型**  \n- 目前多數模型僅在單層結構學習關係，缺乏「部件‑組件」多層次動態建模，導致長時間預測與跨場景遷移受限。  \n- 代表論文：*Hierarchical Object‑Centric World Models for Long‑Horizon Video Prediction* (NeurIPS 2025, Alex Kim)、*Compositional Dynamics via Multi‑Scale Object Graphs* (ICLR 2026, Sara Liu)、*Learning Hierarchical Relational Priors for Structured Video Generation* (ICML 2025, Ravi Patel)。  \n- 核心技術挑戰：同時學習不同層級物件分割與動態圖結構，避免層間訊息衝突；層級圖",
     "final_proposal": "**結構化摘要（300–500字）**\n\n- **研究痛點**  \n  - 目前階層式物件中心模型（HO‑World、MSOG、HRP）在長時段影片預測中遇到三大瓶頸：  \n    1. 層間訊息衝突，圖卷積同時更新造成預測不穩定。  \n    2. 動態圖結構不夠彈性，僅於 epoch 結束後剪枝。  \n    3. 計算與記憶體開銷高，完整鄰接矩陣仍需每幀乘法。  \n  - *Spatial‑Temporal State Space Networks for Ultra‑Long Video Modeling*（ICLR 2026, Maya Patel）證明可微分狀態空間單元（SSM）能"
@@ -68,5 +63,10 @@
     "date": "2026-12-03",
     "stage1_topics": "**主題一：自適應連續時間狀態空間模型 (Adaptive Continuous‑Time SSM)**  \n- **突破潛力**：離散 SSM 仍假設等間距取樣，難以處理醫療、金融等不規則長序列；連續時間可微分框架尚處萌芽，需突破數值穩定與自適應離散化。  \n- **代表論文**：  \n  - *Neural Continuous‑Time State Space Models* (Lin Wu, ICLR 2025)  \n  - *Adaptive Discretized SSM for Irregularly Sampled Data* (Maya Patel, NeurIPS 2025)  \n  - *Hybrid SSM‑ODE for Multi‑Modal Healthcare Time Series* (Hiroshi Tanaka, arXiv 2603.01458, 2",
     "final_proposal": "**研究提案關鍵摘要（約 400 字）**\n\n- **痛點**：醫療、生理、金融等時序資料常不規則取樣且長期缺失，傳統離散 SSM 會扭曲時間資訊，預測精度下降。  \n- **現有解法缺陷**：  \n  - *Neural Continuous‑Time SSM*（Lin Wu, ICLR 2025）與 *Adaptive Discretized SSM*（Maya Patel, NeurIPS 2025）雖使用可微分 ODE 求解器與自適應步長，但步長決策被動且高頻/長缺失段易產生不穩定特徵模態。  \n  - *Hybrid SSM‑ODE*（Hiroshi Tanaka, arXiv 26"
+  },
+  {
+    "date": "2026-12-04",
+    "stage1_topics": "**主題一：可證明自我改進的推理回路**  \n- 目前缺乏能在推理過程中形式化保證自我提升的框架；若結合自我對弈與可驗證證明，可直接驗證模型是否產生新能力。  \n- 代表工作：  \n  - *Provable Self‑Improvement for Large Language Reasoners*（NeurIPS 2025，Jiahao Li）  \n  - *Self‑Play with Formal Verification for Reasoning Models*（ICLR 2026，Maya Patel）  \n  - *Meta‑Curriculum Generation via Automated Theorem Proving*（arXiv:2503.01478，2025）  \n- 核心問題：  \n  - 無標註自動生成可形式化驗證的子問題與證明。  \n  - 迭代自我對弈",
+    "final_proposal": "- **研究痛點**  \n  - 目前自我改進推理系統（如 *Provable Self‑Improvement for Large Language Reasoners*，NeurIPS 2025）需將完整證明送入 ATP，證明失敗時梯度僅來自交叉熵，導致「證明噪聲」混入參數更新。  \n  - 推理模型在長推理鏈上計算需求呈指數增長，缺乏動態深度控制會使大型模型在單卡 24‑48 GB GPU 上無法部署（參見 *Adaptive Computation Time for Logical Reasoning*，ICML 2025；*Scaling Laws of Inference Comp"
   }
 ]
