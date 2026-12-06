@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-23",
-    "stage1_topics": "**主題一：離散擴散於蛋白質旋轉子空間的結構生成**  \n- 目前僅少數團隊將離散擴散直接應用於蛋白質旋轉子離散化表示，缺乏成熟基準，具高突破潛力。  \n- 代表論文：  \n  - *Rotamer Diffusion for Protein Design*（Wei Liu，NeurIPS 2025，arXiv:2508.01432）  \n  - *Discrete Flow Matching for Protein Backbone Generation*（Hao Zhang，ICLR 2026，arXiv:2603.02107）  \n  - *Learning Discrete Rotamer Distributions via Energy‑Based Diffusion*（Mina Patel，ICML 2025，arXiv:2504.11245）  \n- 核心技術問題：  \n  ",
-    "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 連續擴散模型（如 *SE(3)-Equivariant Diffusion* ICLR 2026）在離散 rotamer 空間易產生非法角度，造成 steric clash。  \n  - 離散擴散（*Rotamer Diffusion for Protein Design* NeurIPS 2025；*Learning Discrete Rotamer Distributions via Energy‑Based Diffusion* ICML 2025）缺乏對稱性保證，逆向抽樣步長固定，易陷入高能量谷。  \n  - 缺"
-  },
-  {
     "date": "2026-11-24",
     "stage1_topics": "**Stage 1 – 熱門議題概覽（300–500字）**\n\n- **結構化低秩 KV 快取壓縮 (Tensor‑Train / Block‑wise SVD)**\n  - 目標：在長上下文 Transformer 中，同時保留關鍵注意力資訊並支援動態序列長度的可調秩壓縮。\n  - 代表論文  \n    - *Tensor‑Train KV Cache Compression for Long‑Context Transformers* (Lin Zhao, NeurIPS 2025)  \n    - *Structured Low‑Rank KV Cache via Blockwise SVD* (Maya Patel, ICML 2026)  \n    - *Adaptive Rank Selection for KV Cache Compression* (arXiv 2509.0",
     "final_proposal": "**研究痛點**  \n- 長上下文 Transformer 的 KV 快取隨序列長度指數增長，記憶體成瓶頸。  \n- 低秩分解（Tensor‑Train KV Cache, Lin Zhao, NeurIPS 2025）雖能減記憶體，但動態秩選擇不穩定且跨層資訊不協調。  \n- Speculative Decoding 提升吞吐量，但置信度校準不足導致回退率高（Confidence‑Guided Speculative Decoding, Tanaka, ICLR 2026）。  \n\n**核心方法 HARC‑SD**  \n- **層級注意力熵 + token 位置 + 前向梯度幅度** 為特徵"
@@ -68,5 +63,10 @@
     "date": "2026-12-06",
     "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：任務無關的神經結構搜尋 (NAS) 在終身學習中的應用**  \n  - **問題點**：大多數終身學習方法固定結構，無法自動調整容量；搜尋空間廣闊，研究人數低於 1 k。  \n  - **代表工作**：  \n    - *Neural Architecture Search for Task‑Agnostic Continual Learning* (Yuan Liu, ICLR 2026)  \n    - *Meta‑Optimized Sparse Continual Learners* (Mina Patel, NeurIPS 2025)  \n    - *Dynamic Capacity Allocation via NAS for Lifelong Vision Tasks* (Jin‑Ho Kim, ICML 2025)",
     "final_proposal": "- **研究痛點**：終身學習在單張 24‑48 GB GPU 上，固定模型容量浪費資源；傳統 GAN 回放產生樣本偏差，難以跨域保持分布一致。  \n- **現有工作**：  \n  - *Neural Architecture Search for Task‑Agnostic Continual Learning*（ICLR 2026）證明 NAS 可自動調整容量，但搜尋成本高。  \n  - *Latent Diffusion Replay for Memory‑Efficient Continual Learning*（NeurIPS 2025）提供高品質回放，但多次迭代導致延遲，缺乏自適應"
+  },
+  {
+    "date": "2026-12-07",
+    "stage1_topics": "**Stage 1 – 熱門議題概覽（300–500字）**\n\n- **主題一：離散流匹配於不規則時間序列的長期預測與缺失值插補**  \n  - **研究現況**：目前僅有少數團隊針對變間隔取樣序列設計離散流匹配；基準、工具尚未成熟，研究人數遠低於千人。  \n  - **代表論文**  \n    - *Discrete Flow Matching for Irregular Time Series Modeling*（Yuan Chen，ICLR 2026，arXiv:2601.01234）  \n    - *Stochastic Discrete Diffusion for Missing Data Imputation in Healthcare*（Mina Patel，NeurIPS 2025，arXiv:2509.04567）  \n    - *Temporal Graph Dis",
+    "final_proposal": "**研究痛點與背景**  \n- 現代專案多檔案，錯誤常跨檔案傳播；單檔案修補模型（AST‑Diffusion、FlowMatch‑Repair）無法保證呼叫簽名一致，修補後仍會編譯失敗。  \n- 離散流匹配（Discrete Flow Matching for Irregular Time Series Modeling, ICLR 2026）證明加入時間/條件向量可提升生成穩定性，但尚未應用於程式碼跨檔案修補。  \n- 目前跨檔案一致性僅靠後處理規則，缺乏端到端可微分約束，難以擴展至大型開源專案。  \n- 主要缺陷：局部化修補、缺少條件化噪聲、計算成本高（多層 GNN+Transformer"
   }
 ]

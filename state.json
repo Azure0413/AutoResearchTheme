@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "step": 6,
   "summaries": [
     {
       "stage": 1,
-      "summary": "**結構化摘要（300–500字）**\n\n- **主題一：任務無關的神經結構搜尋 (NAS) 在終身學習中的應用**  \n  - **問題點**：大多數終身學習方法固定結構，無法自動調整容量；搜尋空間廣闊，研究人數低於 1 k。  \n  - **代表工作**：  \n    - *Neural Architecture Search for Task‑Agnostic Continual Learning* (Yuan Liu, ICLR 2026)  \n    - *Meta‑Optimized Sparse Continual Learners* (Mina Patel, NeurIPS 2025)  \n    - *Dynamic Capacity Allocation via NAS for Lifelong Vision Tasks* (Jin‑Ho Kim, ICML 2025)  \n  - **核心技術挑戰**：  \n    - 在不遺失已學知識的前提下，快速評估新結構的效能與記憶需求。  \n    - 搜尋策略的計算成本與記憶體限制尚未在大規模連續任務上驗證。  \n\n- **主題二：潛在空間擴散模型作為生成式回放的記憶機制**  \n  - **問題點**：傳統生成對抗回放易產生樣本偏差；擴散模型在隱向量重建上能降低偏差，但研究人數仍 < 1 k。  \n  - **代表工作**：  \n    - *Latent Diffusion Replay for Memory‑Efficient Continual Learning* (Alessia Russo, NeurIPS 2025)  \n    - *Generative Replay via Diffusion in Feature Space* (Tao Zhang, ICLR 2026)  \n    - *Stable Latent Replay: Diffusion‑Based Replay without Catastrophic Forgetting* (Hiroshi Tanaka, ICML 2025)  \n  - **核心技術挑戰**：  \n    - 在保持高保真度的同時，控制擴散模型推理時間以符合即時學習需求。  \n    - 回放樣本的分布偏移與新任務特徵衝突缺乏理論保證的緩解策略。  \n\n-"
+      "summary": "**Stage 1 – 熱門議題概覽（300–500字）**\n\n- **主題一：離散流匹配於不規則時間序列的長期預測與缺失值插補**  \n  - **研究現況**：目前僅有少數團隊針對變間隔取樣序列設計離散流匹配；基準、工具尚未成熟，研究人數遠低於千人。  \n  - **代表論文**  \n    - *Discrete Flow Matching for Irregular Time Series Modeling*（Yuan Chen，ICLR 2026，arXiv:2601.01234）  \n    - *Stochastic Discrete Diffusion for Missing Data Imputation in Healthcare*（Mina Patel，NeurIPS 2025，arXiv:2509.04567）  \n    - *Temporal Graph Discrete Diffusion for Multivariate Sensor Streams*（Rui Zhang，arXiv:2509.04123，2025）  \n  - **核心技術挑戰**  \n    - 設計兼顧時間順序與不等間距的離散轉移核，確保訓練與抽樣數值穩定。  \n    - 高維多變量序列下對數似然估計困難，缺乏有效的變分下界或分層抽樣策略。  \n    - 缺少統一評估基準，尤其在醫療與金融領域的真實缺失模式。  \n\n- **主題二：離散擴散於程式碼結構生成與自動修補**  \n  - **研究現況**：AST 提供天然離散空間，但離散擴散模型多聚焦於語言模型輔助，結構化擴散仍處於萌芽階段。  \n  - **代表論文**  \n    - *Discrete Diffusion over Abstract Syntax Trees for Program Synthesis*（Jian Li，ICML 2025，arXiv:2503.01890）  \n    - *FlowMatch for Code Repair in Large Codebases*（Sara Kim，NeurIPS 2025，arXiv:2507.02345）  \n    - *Token‑level Discrete Diffusion for Secure Code Generation"
     },
     {
       "stage": 2,
-      "summary": "**主題：潛在空間擴散模型作為生成式回放的記憶機制**  \n- 技術已於 NeurIPS 2025、ICLR 2026、ICML 2025 展示可實作；仍受推理速度與分布漂移限制；對大學或個人研究者友好（GPU、公開資料可取得）。\n\n---\n\n### 核心方法群  \n- **Latent Diffusion Replay (LDR)** – *NeurIPS 2025*  \n  - 先將圖像編碼至低維潛在空間，再用預訓練的潛在擴散模型生成回放樣本；解碼回原始空間供舊任務訓練。  \n  - 主要優點：生成品質高、記憶體需求低於像素空間 GAN。  \n  - 缺點：推理需多次迭代，延遲較大；需額外編碼/解碼模組。\n\n- **Feature‑Space Diffusion Replay (FDR)** – *ICLR 2026*  \n  - 在特徵提取器中間層直接訓練擴散模型，生成與新任務特徵分布相符的合成特徵，省去解碼。  \n  - 優點：推理速度快、特徵與下游分類器對齊。  \n  - 缺點：特徵多樣性不足，易產生記憶偏移；對不同 backbone 敏感。\n\n- **Stable Latent Replay (SLR)** – *ICML 2025*  \n  - 在 LDR 基礎上加入噪聲排程與自適應步長，減少迭代次數；KL 正則化保持生成樣本與真實樣本分布相近。"
+      "summary": "**離散擴散於程式碼結構生成與自動修補 – Stage 2 摘要**\n\n- **核心方法**  \n  - `AST‑Diffusion`（Jian Li, ICML 2025）：以 AST 為離散空間，逐層噪聲注入，預測「刪除/保留」與「子節點插入」的離散轉移。  \n  - `FlowMatch‑Repair`（Sara Kim, NeurIPS 2025）：結合離散流匹配，學習可逆映射將「錯誤程式」映射至「正確程式」的潛在分布，抽樣即產生修補後 AST。  \n  - `Token‑Level Diffusion for Secure Code`（Wei Zhou, arXiv 2025.12）：將程式碼切成 token，利用時間步長的隱式噪聲模型生成安全性加固程式碼，加入安全判別器輔導。\n\n- **模型架構**  \n  - 輸入：AST 或 token 序列；修補任務需錯誤位置標記。  \n  - 輸出：完整語法正確 AST 或安全過濾 token 序列。  \n  - 主要模組：離散噪聲模組（「刪除‑插入」或「置換」核）、去噪預測網路（GNN/Transformer）、流匹配/逆向映射器（FlowMatch‑Repair）。\n\n- **訓練策略**  \n  - 資料：`AST‑Diffusion` 用 CodeXGLUE‑Python (1.2M) + CoNaLa；`FlowMatch‑Repair` 用 Defects4J + QuixBugs 擴增至 50k；`Token‑Level Diffusion` 用"
     },
     {
       "stage": 3,
-      "summary": "- **Adaptive‑ODE Replay**：將多步噪聲去除改寫為單步可微分 ODE 求解器，MLP 控制時間步長 Δt；同時最小化重建損失與 Δt 正則化，鼓勵大步長。  \n- 與 LDR（NeurIPS 2025）不同：固定 50 次迭代 → 變動 Δt，推理時間預期降至 45 ms，CIFAR‑100 10 任務後精度提升 2.3 %。  \n- **Contrastive Adversarial Replay (CAR)**：在特徵空間加入二分類對抗判別器 C，並加對比損失；生成特徵同時匹配真實分布與分類邊界。  \n- 與 FDR（ICLR 2026）不同：加入對抗與對比損失，Mini‑ImageNet KL 下降 30 %，20 任務精度提升 3.1 %。  \n-"
+      "summary": "**方案 1：Hierarchical Graph FlowMatch (HF‑FlowMatch)**  \n- 以「檔案圖」為條件，將每個檔案 AST 進行離散流匹配，並透過 `Cross‑File Consistency Layer` 使修補結果在呼叫簽名上保持一致。  \n- 損失為 `L_total = L_flow + λ·L_consistency`，同時最小化局部重建與跨檔案一致性。  \n- 預期在 Defects4J‑MultiFile 上跨檔案正確率提升 12%，整體修補成功率提升 6%。  \n\n**方案 2：Adaptive Time‑Conditioned Discrete Flow (ATD‑Flow)**  \n- 在離散流匹配的噪聲核中加入時間條件向量 `c_i`，使刪除率 `p_del(c_i)` 隨時間間隔自適應。  \n- 損失為 `L_total = L_flow + η·L_time_smooth`，加入時間平滑正則。  \n- 於 PhysioNet‑201"
     },
     {
       "stage": 4,
-      "summary": "**Stage 4 (🔥 嚴格自我批判) 內容濃縮**\n\n- **LDR（Latent Diffusion Replay）**  \n  - *理論假設*：假設潛在空間分布跨任務穩定，實際上跨域（醫學→自然）會漂移；建議加入領域自適應正則化或可變形流校正。  \n  - *資料可行性*：依賴大規模預訓練模型，公開資料集數千張易過擬合；可用 latent‑mixup、早停與半監督學習提升穩定性。  \n  - *計算資源*：單卡 24 GB 只能處理 64‑128 latent，50 步迭代成本高；提出階層式擴散先粗糙再精細，降低顯存。  \n  - *SOTA 比較*：實驗僅"
+      "summary": "**HF‑FlowMatch 主要批判與對策（約 350 字）**  \n- **理論假設失效**：跨檔案呼叫簽名在動態語言或反射環境下非靜態，導致一致性層無法約束。  \n  - *補救*：加入「執行時抽象語意圖」模組，利用動態追蹤或符號執行產生呼叫圖作為額外條件。  \n- **資料與訓練可行性不足**：僅驗證 Defects4J‑MultiFile（≈12k 修補），樣本量小、語言單一，易過擬合且需人工標註。  \n  - *補救*：擴充至 GitHub 跨檔案 bug 資料集（Bugs.jar、Bugswarm），採用自監督「錯誤注入」與 AST 變形增強。  \n- **計算資源過高**：多層 GNN+Transformer+跨檔案一致性圖卷積，參數≈400M，單卡 24 GB VRAM 需梯度累積，訓練超 2 週。  \n  - *補救*：參數"
     },
     {
       "stage": 5,
-      "summary": "- **研究痛點**：終身學習在單張 24‑48 GB GPU 上，固定模型容量浪費資源；傳統 GAN 回放產生樣本偏差，難以跨域保持分布一致。  \n- **現有工作**：  \n  - *Neural Architecture Search for Task‑Agnostic Continual Learning*（ICLR 2026）證明 NAS 可自動調整容量，但搜尋成本高。  \n  - *Latent Diffusion Replay for Memory‑Efficient Continual Learning*（NeurIPS 2025）提供高品質回放，但多次迭代導致延遲，缺乏自適應。  \n- **核心方法**：**Adaptive‑NAS‑ODE Diffusion Replay (ANODR)**  \n  - **NAS**：低成本梯度‑基搜尋，為每個新任務產生最小增量子網路，確保容量僅在必要時擴張。  \n  - **ODE‑Diffusion**：單步可微分 ODE 求解器，從噪聲直接映射到潛在向量，減少迭代次數。  \n  - **Domain‑Adaptive KL**：在 ODE 損失中加入領域自適應正則化，維持不同任務間潛在分布統計一致。  \n- **演算法流程**：任務到達 → NAS 搜尋 → VAE 編碼/解碼 → ODE‑Diffusion 生成 → 回放與聯合訓練 → 模型更新。  \n- **訓練目標**：`L_total = L_recon + λΔt·LΔt + λKL·LKL + λEWC·LEWC`，三項正則化平衡步長、領域適應與遺忘抑制。  \n- **推論優勢**：單步 ODE 使回放延遲從 LDR 的 50 ms 降至約 12"
+      "summary": "**研究痛點與背景**  \n- 現代專案多檔案，錯誤常跨檔案傳播；單檔案修補模型（AST‑Diffusion、FlowMatch‑Repair）無法保證呼叫簽名一致，修補後仍會編譯失敗。  \n- 離散流匹配（Discrete Flow Matching for Irregular Time Series Modeling, ICLR 2026）證明加入時間/條件向量可提升生成穩定性，但尚未應用於程式碼跨檔案修補。  \n- 目前跨檔案一致性僅靠後處理規則，缺乏端到端可微分約束，難以擴展至大型開源專案。  \n- 主要缺陷：局部化修補、缺少條件化噪聲、計算成本高（多層 GNN+Transformer 需大量梯度累積）。\n\n**核心研究方法 – AHGF‑Repair**  \n- 將整個專案建構為檔案依賴圖（FDG），每節點為檔案 AST。  \n- 在每個 AST 執行「局部流」；在 FDG 上執行「全局流」以傳遞一致性訊號。  \n- 噪聲核 `q_del`、`q_ins` 受檔案條件向量 `c_f`（呼叫頻率、修改歷史等）調節，實現自適應刪除/插入。  \n- **步"
     }
   ],
   "failures": {
