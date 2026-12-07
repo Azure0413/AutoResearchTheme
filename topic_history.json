@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-24",
-    "stage1_topics": "**Stage 1 – 熱門議題概覽（300–500字）**\n\n- **結構化低秩 KV 快取壓縮 (Tensor‑Train / Block‑wise SVD)**\n  - 目標：在長上下文 Transformer 中，同時保留關鍵注意力資訊並支援動態序列長度的可調秩壓縮。\n  - 代表論文  \n    - *Tensor‑Train KV Cache Compression for Long‑Context Transformers* (Lin Zhao, NeurIPS 2025)  \n    - *Structured Low‑Rank KV Cache via Blockwise SVD* (Maya Patel, ICML 2026)  \n    - *Adaptive Rank Selection for KV Cache Compression* (arXiv 2509.0",
-    "final_proposal": "**研究痛點**  \n- 長上下文 Transformer 的 KV 快取隨序列長度指數增長，記憶體成瓶頸。  \n- 低秩分解（Tensor‑Train KV Cache, Lin Zhao, NeurIPS 2025）雖能減記憶體，但動態秩選擇不穩定且跨層資訊不協調。  \n- Speculative Decoding 提升吞吐量，但置信度校準不足導致回退率高（Confidence‑Guided Speculative Decoding, Tanaka, ICLR 2026）。  \n\n**核心方法 HARC‑SD**  \n- **層級注意力熵 + token 位置 + 前向梯度幅度** 為特徵"
-  },
-  {
     "date": "2026-11-25",
     "stage1_topics": "**主題一：主動學習驅動的異質催化劑逆向設計**  \n- **研究動機**：公開異質催化劑資料庫稀疏，缺乏結合不確定性估計的自動化樣本挑選，導致高精度 DFT 資源利用率低。  \n- **代表論文**：  \n  - *Active Learning for Heterogeneous Catalyst Discovery with Graph Transformers*（NeurIPS 2025）  \n  - *Bayesian Graph Networks with Uncertainty for Catalyst Screening*（ICML 2026）  \n  - *Multi‑fidelity Transfer Learning for Surface Reaction Energies*（arXiv 2026）  \n- **核心技術挑戰**：  \n  - 在圖變換器中同時保留原",
     "final_proposal": "- **研究痛點**：異質催化劑表面空間龐大，DFT 標註僅數千筆，純資料驅動模型在高不確定區域失真；現有主動學習多依賴 MC‑Dropout 或貝葉斯圖網，缺乏對 epistemic 與 aleatoric 的分層校準，導致資源浪費。  \n- **引用文獻**：NeurIPS 2025《Active Learning for Heterogeneous Catalyst Discovery with Graph Transformers》指出 MC‑Dropout 在高噪聲樣本上不穩定；ICML 2026《Bayesian Graph Networks with Uncertainty fo"
@@ -68,5 +63,10 @@
     "date": "2026-12-07",
     "stage1_topics": "**Stage 1 – 熱門議題概覽（300–500字）**\n\n- **主題一：離散流匹配於不規則時間序列的長期預測與缺失值插補**  \n  - **研究現況**：目前僅有少數團隊針對變間隔取樣序列設計離散流匹配；基準、工具尚未成熟，研究人數遠低於千人。  \n  - **代表論文**  \n    - *Discrete Flow Matching for Irregular Time Series Modeling*（Yuan Chen，ICLR 2026，arXiv:2601.01234）  \n    - *Stochastic Discrete Diffusion for Missing Data Imputation in Healthcare*（Mina Patel，NeurIPS 2025，arXiv:2509.04567）  \n    - *Temporal Graph Dis",
     "final_proposal": "**研究痛點與背景**  \n- 現代專案多檔案，錯誤常跨檔案傳播；單檔案修補模型（AST‑Diffusion、FlowMatch‑Repair）無法保證呼叫簽名一致，修補後仍會編譯失敗。  \n- 離散流匹配（Discrete Flow Matching for Irregular Time Series Modeling, ICLR 2026）證明加入時間/條件向量可提升生成穩定性，但尚未應用於程式碼跨檔案修補。  \n- 目前跨檔案一致性僅靠後處理規則，缺乏端到端可微分約束，難以擴展至大型開源專案。  \n- 主要缺陷：局部化修補、缺少條件化噪聲、計算成本高（多層 GNN+Transformer"
+  },
+  {
+    "date": "2026-12-08",
+    "stage1_topics": "- **主題一：動態預測式推測解碼**  \n  - 目前推測解碼多用固定「教師」模型，缺乏根據上下文自適應調整教師容量與預測步長的機制，仍有大量效能空間。  \n  - 代表論文：*Adaptive Speculative Decoding with Contextual Teacher Networks*（ICLR 2026）、*Learning to Propose: Efficient Speculative Decoding via Meta‑Learned Proposal Models*（NeurIPS 2025）、*Dynamic Teacher Selection for Speculative Generation*（arXiv 2025.11.20）。  \n  - 核心問題：在不顯著增加前向傳播成本的前提下實現動態教師容量；教師與主模型切換時的穩定性與品質保證",
+    "final_proposal": "**研究痛點**  \n- 現有投機解碼多採單一或簡單教師切換，長句/多義時置信度過高或回退頻繁，吞吐量受限。  \n- *Learning to Propose*（NeurIPS 2025）仍依賴單一教師，缺乏自適應容量。  \n- *Dynamic Teacher Selection*（arXiv 2025.11.20）在 GPU 記憶體受限時難以同時載入多教師，且門檻硬式，缺少細粒度置信度融合。  \n\n**創新框架：AHTG‑LRF**  \n- **動態教師容量預測**：`capacity_net(c)` 根據上下文複雜度 `c` 決定激活 2B/6B/13B 教師。  \n- **低秩適配層 "
   }
 ]
