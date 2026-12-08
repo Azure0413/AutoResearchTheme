@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-25",
-    "stage1_topics": "**主題一：主動學習驅動的異質催化劑逆向設計**  \n- **研究動機**：公開異質催化劑資料庫稀疏，缺乏結合不確定性估計的自動化樣本挑選，導致高精度 DFT 資源利用率低。  \n- **代表論文**：  \n  - *Active Learning for Heterogeneous Catalyst Discovery with Graph Transformers*（NeurIPS 2025）  \n  - *Bayesian Graph Networks with Uncertainty for Catalyst Screening*（ICML 2026）  \n  - *Multi‑fidelity Transfer Learning for Surface Reaction Energies*（arXiv 2026）  \n- **核心技術挑戰**：  \n  - 在圖變換器中同時保留原",
-    "final_proposal": "- **研究痛點**：異質催化劑表面空間龐大，DFT 標註僅數千筆，純資料驅動模型在高不確定區域失真；現有主動學習多依賴 MC‑Dropout 或貝葉斯圖網，缺乏對 epistemic 與 aleatoric 的分層校準，導致資源浪費。  \n- **引用文獻**：NeurIPS 2025《Active Learning for Heterogeneous Catalyst Discovery with Graph Transformers》指出 MC‑Dropout 在高噪聲樣本上不穩定；ICML 2026《Bayesian Graph Networks with Uncertainty fo"
-  },
-  {
     "date": "2026-11-26",
     "stage1_topics": "**階層式自我監督技能探索**  \n- 目前多數研究停留於單層目標空間，缺乏同時學習「子技能」與「高階任務」的結構化方法，研究人數不足千人。  \n- 代表工作：  \n  - *Hierarchical Intrinsic Motivation for Unsupervised Skill Discovery*（Yuan Li，ICLR 2025）  \n  - *Goal‑Conditioned Skill Trees via Self‑Supervised Goal Space Learning*（Mina Patel，NeurIPS 2025）  \n  - *Intrinsic Goal Embedding for Multi‑Level Reinforcement Learning*（Joon‑Ho Kim，arXiv:2509.01357，2025）  \n- 核心問題：  \n  - ",
     "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 現有階層式自我監督技能（HIM、GC‑ST）假設子技能結束於固定步長，導致高噪聲或長程任務冗餘動作、成功率下降（Yuan Li, ICLR 2025；Mina Patel, NeurIPS 2025）。  \n  - 跨模態蒸餾僅對齊觀測特徵，未保證視覺、觸覺、力覺動力學一致，真實機器人易出現分布偏移（Hao Zhang, ICML 2026）。  \n  - 兩問題交叉放大：不準確的子技能結束會把錯誤時間邊界傳遞給多模態感測，導致真實環境不穩定。\n\n- **核心方法：AMHS‑CCD**  \n  - **BoundaryN"
@@ -68,5 +63,10 @@
     "date": "2026-12-08",
     "stage1_topics": "- **主題一：動態預測式推測解碼**  \n  - 目前推測解碼多用固定「教師」模型，缺乏根據上下文自適應調整教師容量與預測步長的機制，仍有大量效能空間。  \n  - 代表論文：*Adaptive Speculative Decoding with Contextual Teacher Networks*（ICLR 2026）、*Learning to Propose: Efficient Speculative Decoding via Meta‑Learned Proposal Models*（NeurIPS 2025）、*Dynamic Teacher Selection for Speculative Generation*（arXiv 2025.11.20）。  \n  - 核心問題：在不顯著增加前向傳播成本的前提下實現動態教師容量；教師與主模型切換時的穩定性與品質保證",
     "final_proposal": "**研究痛點**  \n- 現有投機解碼多採單一或簡單教師切換，長句/多義時置信度過高或回退頻繁，吞吐量受限。  \n- *Learning to Propose*（NeurIPS 2025）仍依賴單一教師，缺乏自適應容量。  \n- *Dynamic Teacher Selection*（arXiv 2025.11.20）在 GPU 記憶體受限時難以同時載入多教師，且門檻硬式，缺少細粒度置信度融合。  \n\n**創新框架：AHTG‑LRF**  \n- **動態教師容量預測**：`capacity_net(c)` 根據上下文複雜度 `c` 決定激活 2B/6B/13B 教師。  \n- **低秩適配層 "
+  },
+  {
+    "date": "2026-12-09",
+    "stage1_topics": "**主題一：等變流模型於晶體結構逆向設計**  \n- 目前生成晶體結構的模型大多忽略空間等變性與週期性邊界，導致對稱性與能帶預測不可靠，研究人數不足千人。  \n- 代表論文：  \n  - *Equivariant Flow Networks for Crystal Generation*（Hao Li，ICLR 2026）  \n  - *Symmetry‑Aware Generative Models for Inorganic Materials*（Priya Natarajan，NeurIPS 2025）  \n  - *Lattice‑Conditioned Generative Modeling of Inorganic Solids*（Yoon Kim，ICML 2025）  \n- 核心技術挑戰：  \n  - 同時滿足晶格平移、旋轉、鏡像對稱並允許可變單位格尺寸。  \n  - 高維",
+    "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 目前等變生成模型（*Equivariant Flow Networks for Crystal Generation*, ICLR 2026）已保證旋轉、平移、鏡像對稱，但無法同時調整單位格尺寸與直接控制材料性能（帶隙、硬度）。  \n  - *Symmetry‑Aware Diffusion for Crystals*（NeurIPS 2025）雖降低違背率，但固定格子參數導致難以直接對接高通量篩選。  \n  - 兩者皆未將可微能帶預測器嵌入生成迴路，功能指標只能後處理評估，效率低下且無性能導向收斂。\n\n- **核心方法"
   }
 ]
