@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-27",
-    "stage1_topics": "**Meta‑Curiosity 於跨任務探索**  \n- 研究人數不足千人，因大多數好奇心方法僅針對單一任務或固定環境。  \n- 代表論文：  \n  - *Meta‑Curiosity for Efficient Multi‑Task Exploration* (ICLR 2025)  \n  - *Adaptive Intrinsic Motivation via Meta‑Learned Information Gain* (NeurIPS 2025)  \n  - *Cross‑Task Curiosity Transfer* (arXiv:2603.01457, 2026)  \n- 核心問題：  \n  - 元學習階段同時學習「何時探索」與「探索何種資訊」的雙重內在獎勵，避免新任務過度保守或冒險。  \n  - 元參數穩定化與樣本效率受高維連續控制環境噪聲與非平穩性限制。  \n\n**安全",
-    "final_proposal": "**研究提案關鍵摘要（約 400 字）**\n\n- **痛點**  \n  - 現有元好奇心（*Meta‑Curiosity for Efficient Multi‑Task Exploration*, ICLR 2025）在高維、噪聲、非平穩環境下易過度保守或冒險。  \n  - 安全 Ensemble‑Disagreement（*Disagreement‑Driven Unsupervised RL for Safety‑Critical Robotics*, ICML 2026）未將分歧映射為風險上界，仍出現危險行為。  \n  - 雙層高斯過程（HB‑IR）計算 O(N³)，資源超出單卡 24"
-  },
-  {
     "date": "2026-11-28",
     "stage1_topics": "**階層式稀疏專家路由 (Hierarchical MoE Routing)**\n- **潛力**：單層 top‑k 無法擴展至千萬專家；階層路由可在保持成本的同時支援超大規模模型。  \n- **代表論文**：  \n  - *Hierarchical Mixture of Experts for Scalable Language Modeling* (Lin Zhao, NeurIPS 2025)  \n  - *Multi‑Scale Routing in Sparse Transformers* (Maya Patel, ICLR 2026, arXiv:2603.04567)  \n  - *Deep Hierarchical Expert Selection with Adaptive Gates* (Carlos Mendes, ICML 2025, arXiv:2509.0123",
     "final_proposal": "- **研究痛點**：現階層稀疏專家路由（如 *Hierarchical Mixture of Experts for Scalable Language Modeling*，Lin Zhao，NeurIPS 2025）雖能降低跨卡通信，但仍受門控不一致、負載不平衡與固定路由深度限制，導致單張 24‑48 GB GPU 上的計算冗餘與效能瓶頸；異構專家池（*Heterogeneous Expert Mixture for Vision‑Language Modeling*，arXiv 2025.1123）尚未成熟，MoE 多數僅使用 FFN，忽略 CNN、RNN、圖神經等結構優勢。\n\n- **"
@@ -68,5 +63,10 @@
     "date": "2026-12-10",
     "stage1_topics": "**Stage 1 主要議題概覽（300–500字）**\n\n- **零樣本工具創造與自我發現**  \n  - 研究缺口：大多數工作假設工具形狀與功能已預編碼，缺少從純文字或觀察中自行構思工具的機制。  \n  - 代表論文：  \n    - *Zero‑Shot Tool Synthesis in Embodied Agents*（Ming‑Wei Chen，ICLR 2026）  \n    - *Grounded Language‑to‑Action for Novel Tool Creation*（Sara Liu，NeurIPS 2025）  \n    - *Self‑Supervised Tool Learning via Interaction Replay*（Ravi Patel，ICML 2025）  \n  - 核心技術挑戰：  \n    - 在無明確物理模擬時，從語意線索推斷",
     "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 目前零樣本工具合成（*Zero‑Shot Tool Synthesis in Embodied Agents*, ICLR 2026；*Grounded Language‑to‑Action for Novel Tool Creation*, NeurIPS 2025）僅產生單一語意映射，缺乏歧義處理與多樣合法解，導致複雜指令成功率急降。  \n  - 物理驗證多為離線模擬，成本高且不可微分，限制端到端學習。  \n  - 公開文字‑工具對僅數千筆，難以支撐深度圖生成模型的泛化。\n\n- **核心方法：MC‑DTGS（Mult"
+  },
+  {
+    "date": "2026-12-11",
+    "stage1_topics": "- **分層式內在動機的分散式多代理探索**  \n  - 目前多代理系統缺乏同時管理局部與全局探索的層次化框架，導致樣本效率低與策略多樣性不足。  \n  - 代表工作：*Hierarchical Intrinsic Motivation for Distributed Multi‑Agent Exploration* (NeurIPS 2025, Yuan Li)、*Scalable Population‑Based Curiosity with Local‑Global Reward Decomposition* (ICLR 2026, Mina Patel)、*Decentralized Hierarchical Empowerment in Cooperative RL* (arXiv 2025.12, Jae‑Hoon Kim)。  \n  - 核心問題：在不共享全部觀測時保持局部好",
+    "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 層次式內在獎勵方差過高，梯度不穩、樣本效率低。  \n  - 目標生成缺乏可達性保證與自適應 curriculum，尤其在高維可逆環境中難以自動構造挑戰。  \n  - 先前工作：  \n    - *Hierarchical Intrinsic Motivation for Distributed Multi‑Agent Exploration*（NeurIPS 2025）指出純 novelty 會導致梯度爆炸。  \n    - *Invertible Dynamics for Unsupervised Goal Gener"
   }
 ]
