@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-26",
-    "stage1_topics": "**階層式自我監督技能探索**  \n- 目前多數研究停留於單層目標空間，缺乏同時學習「子技能」與「高階任務」的結構化方法，研究人數不足千人。  \n- 代表工作：  \n  - *Hierarchical Intrinsic Motivation for Unsupervised Skill Discovery*（Yuan Li，ICLR 2025）  \n  - *Goal‑Conditioned Skill Trees via Self‑Supervised Goal Space Learning*（Mina Patel，NeurIPS 2025）  \n  - *Intrinsic Goal Embedding for Multi‑Level Reinforcement Learning*（Joon‑Ho Kim，arXiv:2509.01357，2025）  \n- 核心問題：  \n  - ",
-    "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 現有階層式自我監督技能（HIM、GC‑ST）假設子技能結束於固定步長，導致高噪聲或長程任務冗餘動作、成功率下降（Yuan Li, ICLR 2025；Mina Patel, NeurIPS 2025）。  \n  - 跨模態蒸餾僅對齊觀測特徵，未保證視覺、觸覺、力覺動力學一致，真實機器人易出現分布偏移（Hao Zhang, ICML 2026）。  \n  - 兩問題交叉放大：不準確的子技能結束會把錯誤時間邊界傳遞給多模態感測，導致真實環境不穩定。\n\n- **核心方法：AMHS‑CCD**  \n  - **BoundaryN"
-  },
-  {
     "date": "2026-11-27",
     "stage1_topics": "**Meta‑Curiosity 於跨任務探索**  \n- 研究人數不足千人，因大多數好奇心方法僅針對單一任務或固定環境。  \n- 代表論文：  \n  - *Meta‑Curiosity for Efficient Multi‑Task Exploration* (ICLR 2025)  \n  - *Adaptive Intrinsic Motivation via Meta‑Learned Information Gain* (NeurIPS 2025)  \n  - *Cross‑Task Curiosity Transfer* (arXiv:2603.01457, 2026)  \n- 核心問題：  \n  - 元學習階段同時學習「何時探索」與「探索何種資訊」的雙重內在獎勵，避免新任務過度保守或冒險。  \n  - 元參數穩定化與樣本效率受高維連續控制環境噪聲與非平穩性限制。  \n\n**安全",
     "final_proposal": "**研究提案關鍵摘要（約 400 字）**\n\n- **痛點**  \n  - 現有元好奇心（*Meta‑Curiosity for Efficient Multi‑Task Exploration*, ICLR 2025）在高維、噪聲、非平穩環境下易過度保守或冒險。  \n  - 安全 Ensemble‑Disagreement（*Disagreement‑Driven Unsupervised RL for Safety‑Critical Robotics*, ICML 2026）未將分歧映射為風險上界，仍出現危險行為。  \n  - 雙層高斯過程（HB‑IR）計算 O(N³)，資源超出單卡 24"
@@ -68,5 +63,10 @@
     "date": "2026-12-09",
     "stage1_topics": "**主題一：等變流模型於晶體結構逆向設計**  \n- 目前生成晶體結構的模型大多忽略空間等變性與週期性邊界，導致對稱性與能帶預測不可靠，研究人數不足千人。  \n- 代表論文：  \n  - *Equivariant Flow Networks for Crystal Generation*（Hao Li，ICLR 2026）  \n  - *Symmetry‑Aware Generative Models for Inorganic Materials*（Priya Natarajan，NeurIPS 2025）  \n  - *Lattice‑Conditioned Generative Modeling of Inorganic Solids*（Yoon Kim，ICML 2025）  \n- 核心技術挑戰：  \n  - 同時滿足晶格平移、旋轉、鏡像對稱並允許可變單位格尺寸。  \n  - 高維",
     "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 目前等變生成模型（*Equivariant Flow Networks for Crystal Generation*, ICLR 2026）已保證旋轉、平移、鏡像對稱，但無法同時調整單位格尺寸與直接控制材料性能（帶隙、硬度）。  \n  - *Symmetry‑Aware Diffusion for Crystals*（NeurIPS 2025）雖降低違背率，但固定格子參數導致難以直接對接高通量篩選。  \n  - 兩者皆未將可微能帶預測器嵌入生成迴路，功能指標只能後處理評估，效率低下且無性能導向收斂。\n\n- **核心方法"
+  },
+  {
+    "date": "2026-12-10",
+    "stage1_topics": "**Stage 1 主要議題概覽（300–500字）**\n\n- **零樣本工具創造與自我發現**  \n  - 研究缺口：大多數工作假設工具形狀與功能已預編碼，缺少從純文字或觀察中自行構思工具的機制。  \n  - 代表論文：  \n    - *Zero‑Shot Tool Synthesis in Embodied Agents*（Ming‑Wei Chen，ICLR 2026）  \n    - *Grounded Language‑to‑Action for Novel Tool Creation*（Sara Liu，NeurIPS 2025）  \n    - *Self‑Supervised Tool Learning via Interaction Replay*（Ravi Patel，ICML 2025）  \n  - 核心技術挑戰：  \n    - 在無明確物理模擬時，從語意線索推斷",
+    "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 目前零樣本工具合成（*Zero‑Shot Tool Synthesis in Embodied Agents*, ICLR 2026；*Grounded Language‑to‑Action for Novel Tool Creation*, NeurIPS 2025）僅產生單一語意映射，缺乏歧義處理與多樣合法解，導致複雜指令成功率急降。  \n  - 物理驗證多為離線模擬，成本高且不可微分，限制端到端學習。  \n  - 公開文字‑工具對僅數千筆，難以支撐深度圖生成模型的泛化。\n\n- **核心方法：MC‑DTGS（Mult"
   }
 ]
