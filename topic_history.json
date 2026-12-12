@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-11-28",
-    "stage1_topics": "**階層式稀疏專家路由 (Hierarchical MoE Routing)**\n- **潛力**：單層 top‑k 無法擴展至千萬專家；階層路由可在保持成本的同時支援超大規模模型。  \n- **代表論文**：  \n  - *Hierarchical Mixture of Experts for Scalable Language Modeling* (Lin Zhao, NeurIPS 2025)  \n  - *Multi‑Scale Routing in Sparse Transformers* (Maya Patel, ICLR 2026, arXiv:2603.04567)  \n  - *Deep Hierarchical Expert Selection with Adaptive Gates* (Carlos Mendes, ICML 2025, arXiv:2509.0123",
-    "final_proposal": "- **研究痛點**：現階層稀疏專家路由（如 *Hierarchical Mixture of Experts for Scalable Language Modeling*，Lin Zhao，NeurIPS 2025）雖能降低跨卡通信，但仍受門控不一致、負載不平衡與固定路由深度限制，導致單張 24‑48 GB GPU 上的計算冗餘與效能瓶頸；異構專家池（*Heterogeneous Expert Mixture for Vision‑Language Modeling*，arXiv 2025.1123）尚未成熟，MoE 多數僅使用 FFN，忽略 CNN、RNN、圖神經等結構優勢。\n\n- **"
-  },
-  {
     "date": "2026-11-29",
     "stage1_topics": "**主題一：等變圖神經網路自動發現守恆律與隱藏對稱性**  \n- **研究動機**：現有等變 GNN 主要針對已知對稱性，缺乏從原始時空資料中自動辨識未知守恆律的框架，科學領域仍有大量未被探索的空間。  \n- **代表論文**  \n  - *Symmetry Discovery with Equivariant Graph Networks* (Lin Zhao, NeurIPS 2025, arXiv:2503.11245)  \n  - *Conservation Law Learning via Equivariant Message Passing* (Maya Patel, ICML 2026, arXiv:2601.07890)  \n  - *Hidden Rotational Invariance in Turbulent Flow Data* (Hiroshi Tanaka,",
     "final_proposal": "**結構化摘要（約 350 字）**\n\n- **研究痛點**  \n  - 目前等變圖神經網路（如 *Symmetry Discovery with Equivariant Graph Networks*）只能在已知對稱群下運作，缺乏自動辨識未知守恆律與隱藏對稱性的機制。  \n  - *Conservation Law Learning via Equivariant Message Passing* 雖加入全局守恆損失，但需完整能量、動量觀測，對部分可觀測或外部驅動系統無效。  \n  - 高分辨率時空圖導致記憶體與計算成本爆炸，單卡 24‑48 GB GPU 难以支撑。  \n  - *SymP"
@@ -68,5 +63,10 @@
     "date": "2026-12-11",
     "stage1_topics": "- **分層式內在動機的分散式多代理探索**  \n  - 目前多代理系統缺乏同時管理局部與全局探索的層次化框架，導致樣本效率低與策略多樣性不足。  \n  - 代表工作：*Hierarchical Intrinsic Motivation for Distributed Multi‑Agent Exploration* (NeurIPS 2025, Yuan Li)、*Scalable Population‑Based Curiosity with Local‑Global Reward Decomposition* (ICLR 2026, Mina Patel)、*Decentralized Hierarchical Empowerment in Cooperative RL* (arXiv 2025.12, Jae‑Hoon Kim)。  \n  - 核心問題：在不共享全部觀測時保持局部好",
     "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 層次式內在獎勵方差過高，梯度不穩、樣本效率低。  \n  - 目標生成缺乏可達性保證與自適應 curriculum，尤其在高維可逆環境中難以自動構造挑戰。  \n  - 先前工作：  \n    - *Hierarchical Intrinsic Motivation for Distributed Multi‑Agent Exploration*（NeurIPS 2025）指出純 novelty 會導致梯度爆炸。  \n    - *Invertible Dynamics for Unsupervised Goal Gener"
+  },
+  {
+    "date": "2026-12-12",
+    "stage1_topics": "**元學習驅動的自適應專家選擇 (Meta‑MoE Routing)**  \n- **突破點**：傳統 MoE 固定 gating 不能快速適應新任務；元學習可在少量步驟內學會「選擇專家」，提升跨域遷移與少樣本效能。  \n- **代表論文**：  \n  - *Meta‑Gating Networks for Adaptive Mixture of Experts* (Jia‑Wei Liu, ICLR 2026)  \n  - *Few‑Shot Expert Selection via Gradient‑Based Meta‑Learning* (Ananya Patel, NeurIPS 2025)  \n  - *Learning to Route: Meta‑Learning for Dynamic MoE Architectures* (Rui Zhang, ICML 2025)  ",
+    "final_proposal": "**結構化摘要（300–500字）**\n\n- **研究痛點**  \n  - 現有 MoE 仍以固定 gating 或單一輸入特徵 `h` 進行路由，難以在單張 24–48 GB GPU 上快速適應新任務或變動資源。  \n  - Liu 等（ICLR 2026）證明元學習可快速調整門控，但元梯度成本高、通信開銷大，僅驗證同質專家。  \n  - Sun 等（NeurIPS 2025）提出異構專家與成本感知路由，但缺乏任務條件化的快速適應機制，跨域少樣本表現不佳。  \n\n- **核心方法：TC‑MA‑HMoE**  \n  1. **Meta‑CondGate**：輕量任務編碼器產生任務嵌入 `τ`，"
   }
 ]
