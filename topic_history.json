@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-01",
-    "stage1_topics": "**主題一：隨機射擊 + Neural SDE 控制**  \n- 研究人數不足千人，因需同時解高階隨機微分方程與硬體安全約束，缺乏成熟基準。  \n- 代表論文：*Stochastic Shooting for Neural Control* (NeurIPS 2025), *Safety‑Constrained Neural SDE Controllers via Differentiable Sampling* (ICLR 2026), *Differentiable Stochastic Trajectory Optimization with Neural SDEs* (ICML 2025)。  \n- 核心挑戰：保持數值求解梯度穩定、滿足力矩上限與碰撞避免；高維控制空間下抽樣策略導致梯度方差過大。\n\n**主題二：自適應時間步長連續正規化流 (ACNF) 用於天體模擬**  \n- 研究",
-    "final_proposal": "**研究痛點與核心缺口**  \n- *Stochastic Shooting*（NeurIPS 2025）梯度方差大，6 DOF以上機械臂易違規。  \n- *Error‑Controlled Adaptive CNF*（ICLR 2026）雙階 RK 需兩次前向，單卡 24 GB 記憶體已逼近上限。  \n- 缺乏同時降低梯度方差、保持高效自適應步長且單卡可實作的安全控制框架。  \n\n**提出方法：Variance‑Reduced Adaptive Stochastic Shooting (VR‑ASS)**  \n- **控制變量**：同時抽樣主噪聲 `ξ` 與相關噪聲 `ζ`，計算梯度差 `∇"
-  },
-  {
     "date": "2026-12-02",
     "stage1_topics": "**跨層稀疏自編碼器與動態基底分解（Stage 1）關鍵摘要**\n\n- **研究動機**  \n  - 目前稀疏自編碼器多局限於單層解碼，無法捕捉不同層共享的「超位置基底」(superposition)。  \n  - 跨層稀疏自編碼器若能學習動態基底，將直接揭露大型語言模型內部概念組合機制，具突破潛力。\n\n- **代表性論文**  \n  - *Cross‑Layer Sparse Autoencoders Reveal Superposition in Large Language Models* – ICLR 2026（Ananya Gupta 等）  \n  - *Dynamic Basis Sparse Autoencoding for Mechanistic Interpretability* – NeurIPS 2025（Wei Zhou 等）  \n  - *Superpositio",
     "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**：大型語言模型內部概念以超位置混疊，單層稀疏自編碼器無法揭露跨層共享；現有方法（ICLR 2026 Gupta 等、NeurIPS 2025 Zhou 等）雖能顯示跨層投影，但梯度不穩、基底混疊、缺乏一致性評估。  \n- **核心創新**：提出 Adaptive Orthogonal Hierarchical Sparse Autoencoder (AOH‑SAE)，結合自適應正交化與層次化跨層一致性正則，於單張 24‑48 GB GPU 上訓練 1.3 B 參數模型。  \n- **算法要點**：  \n  1. **Top‑k 稀疏投"
@@ -68,5 +63,10 @@
     "date": "2026-12-14",
     "stage1_topics": "**主題一：因果圖驅動的後訓練資料毒化根因分析**  \n- 目前檢測多聚焦統計異常，缺乏可追溯「因果路徑」的工具，難以在大規模 LLM 中定位少量毒化樣本。  \n- 代表研究：  \n  - *Causal Attribution of Post‑Training Data Poisoning in LLMs*（Lin Zhao，NeurIPS 2025）  \n  - *Graph‑Based Counterfactual Detection of Poisoned Tokens*（Mira Patel，ICLR 2026）  \n  - *Causal Influence Functions for Identifying Poisoned Training Subsets*（arXiv:2509.04123，2025）  \n- 核心問題：  \n  - 在不重新訓練全模型的前提下，構建可擴展",
     "final_proposal": "**研究痛點**  \n- 大型 LLM 部署後仍易被少量隱蔽毒化樣本影響，傳統統計檢測無法給出因果路徑。  \n- 近年因果圖/反事實子圖方法（Zhao NeurIPS 2025；Patel ICLR 2026）提升召回率，但需全圖排序或大量梯度，7B‑以上模型單卡 24‑48 GB 無法承載。  \n- 指令微調後的隱性對齊漂移（Kim ICML 2025；Ruiz NeurIPS 2026）在長程上下文中產生危險回應，現有檢測僅捕捉短期不一致，缺乏即時低成本校正。\n\n**核心方法 – CSRAM**  \n- **離線稀疏子圖構建**：  \n  1. 用 Influence‑Graph（Zhao"
+  },
+  {
+    "date": "2026-12-15",
+    "stage1_topics": "**主題一：Neural SPDE 在湍流逆向設計**  \n- 研究人數 < 1,000，因高維 SPDE 與可微分逆向設計的數值穩定性與可擴展性尚未突破。  \n- 代表論文：  \n  - *Neural Stochastic PDEs for Turbulent Flow Modeling*（Xiao Zhang，NeurIPS 2025）  \n  - *Physics‑Guided Neural PDE Inverse Design*（Mira Patel，ICLR 2026）  \n  - *Stochastic Differential Equation Based Fluid Control*（L. Gao，arXiv 2025.12.03）  \n- 核心問題：  \n  - 高維空間中 SPDE 解的穩定性與梯度可微分性的兼顧。  \n  - 隨機場上逆向目標（如阻力最小化）的正則化",
+    "final_proposal": "- **研究痛點**：現實時間序列常有不規則取樣、缺失觀測與高維結構，需同時完成精確密度估計與缺失填補。  \n- **現有缺陷**：CTNF 之自適應步長（Yuan Liu, ICML 2025）缺乏隨機缺失正則化；隨機微分方程版本（Sang‑min Kim, NeurIPS 2026）逆向求解成本過高。  \n- **提案框架**：Adaptive Stochastic Continuous Flow (AS‑CTFlow)，結合受控隨機步長、遮罩交叉熵正則與梯度驅動逆向步長縮放。  \n- **核心概念**：  \n  - 隨機調節步長 `h_t = h_t^{base} × (1 + α·|ξ"
   }
 ]
