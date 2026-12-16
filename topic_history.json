@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-03",
-    "stage1_topics": "**主題一：自適應連續時間狀態空間模型 (Adaptive Continuous‑Time SSM)**  \n- **突破潛力**：離散 SSM 仍假設等間距取樣，難以處理醫療、金融等不規則長序列；連續時間可微分框架尚處萌芽，需突破數值穩定與自適應離散化。  \n- **代表論文**：  \n  - *Neural Continuous‑Time State Space Models* (Lin Wu, ICLR 2025)  \n  - *Adaptive Discretized SSM for Irregularly Sampled Data* (Maya Patel, NeurIPS 2025)  \n  - *Hybrid SSM‑ODE for Multi‑Modal Healthcare Time Series* (Hiroshi Tanaka, arXiv 2603.01458, 2",
-    "final_proposal": "**研究提案關鍵摘要（約 400 字）**\n\n- **痛點**：醫療、生理、金融等時序資料常不規則取樣且長期缺失，傳統離散 SSM 會扭曲時間資訊，預測精度下降。  \n- **現有解法缺陷**：  \n  - *Neural Continuous‑Time SSM*（Lin Wu, ICLR 2025）與 *Adaptive Discretized SSM*（Maya Patel, NeurIPS 2025）雖使用可微分 ODE 求解器與自適應步長，但步長決策被動且高頻/長缺失段易產生不穩定特徵模態。  \n  - *Hybrid SSM‑ODE*（Hiroshi Tanaka, arXiv 26"
-  },
-  {
     "date": "2026-12-04",
     "stage1_topics": "**主題一：可證明自我改進的推理回路**  \n- 目前缺乏能在推理過程中形式化保證自我提升的框架；若結合自我對弈與可驗證證明，可直接驗證模型是否產生新能力。  \n- 代表工作：  \n  - *Provable Self‑Improvement for Large Language Reasoners*（NeurIPS 2025，Jiahao Li）  \n  - *Self‑Play with Formal Verification for Reasoning Models*（ICLR 2026，Maya Patel）  \n  - *Meta‑Curriculum Generation via Automated Theorem Proving*（arXiv:2503.01478，2025）  \n- 核心問題：  \n  - 無標註自動生成可形式化驗證的子問題與證明。  \n  - 迭代自我對弈",
     "final_proposal": "- **研究痛點**  \n  - 目前自我改進推理系統（如 *Provable Self‑Improvement for Large Language Reasoners*，NeurIPS 2025）需將完整證明送入 ATP，證明失敗時梯度僅來自交叉熵，導致「證明噪聲」混入參數更新。  \n  - 推理模型在長推理鏈上計算需求呈指數增長，缺乏動態深度控制會使大型模型在單卡 24‑48 GB GPU 上無法部署（參見 *Adaptive Computation Time for Logical Reasoning*，ICML 2025；*Scaling Laws of Inference Comp"
@@ -68,5 +63,10 @@
     "date": "2026-12-16",
     "stage1_topics": "**主題一：因果追蹤揭露大型語言模型突現行為**  \n- **研究缺口**：目前僅有少數團隊在單神經元層面做因果介入，缺乏系統化「因果追蹤」工具箱，難以直接定位負責突現功能的神經元或子網路。  \n- **代表論文**：  \n  - *Causal Mediation Analysis of Emergent Abilities in Transformers* (NeurIPS 2025)  \n  - *Counterfactual Neuron Editing for Misalignment Detection* (ICLR 2026)  \n  - *Tracing Emergent Skills via Intervention Chains* (arXiv 2025.09)  \n- **核心技術問題**：  \n  - 在不破壞模型分佈的前提下設計高效、可重複的神經元/子網路介入實驗",
     "final_proposal": "**研究痛點與背景**  \n- 大型語言模型在擴大後會出現「突現」能力，但目前只能透過手工觀察或單一神經元因果介入定位負責子網路。  \n- 主要缺陷  \n  - *Causal Mediation Analysis of Emergent Abilities in Transformers* (NeurIPS 2025)：只能在固定神經元集合上窮舉，計算成本指數級，難以擴展至百億參數模型。  \n  - *Neural Circuit Extraction via Program Synthesis* (ICML 2025)：提供形式化保證，但搜尋空間極大，僅能在小型模型上以 SAT/SMT 求"
+  },
+  {
+    "date": "2026-12-17",
+    "stage1_topics": "**Stage 1 — 熱門議題概覽（300–500字）**\n\n- **主題一：分層狀態空間模型（Hierarchical State‑Space Networks）用於超長序列**  \n  - **突破潛力**：單層 SSM（如 Mamba）在百萬級長度時仍受記憶瓶頸限制；分層結構可在粗粒度捕捉全局走向、細粒度處理局部變化，尚未被廣泛探索。  \n  - **代表論文**  \n    - *Hierarchical State Space Networks for Ultra‑Long Sequence Modeling*（Y. Chen，ICLR 2026）  \n    - *Multi‑Scale Structured State Space for Genomic Forecasting*（A. Patel，NeurIPS 2025）  \n    - *Scalable Hierar",
+    "final_proposal": "**研究痛點與背景**  \n- 超長序列（≥百萬 token）在 NLP、基因組、程式碼領域關鍵，但單層 SSM（Mamba、RWKV‑v2）記憶與全局聚合受限。  \n- Chen 等 ICLR 2026 的 Hierarchical SSM 以分層抽樣緩解記憶瓶頸，仍採固定門控，缺乏自適應訊息傳遞，且未證明單卡可行。  \n- Singh 等 NeurIPS 2026 的 Learnable Kernel Sparse Attention 在不規則序列上有效，但未結合分層 SSM，極長序列仍需高計算。  \n- 需求：單卡 24‑48 GB GPU 可訓練，兼具分層全局建模與可學習稀疏門控，突破"
   }
 ]
