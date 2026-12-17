@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-04",
-    "stage1_topics": "**主題一：可證明自我改進的推理回路**  \n- 目前缺乏能在推理過程中形式化保證自我提升的框架；若結合自我對弈與可驗證證明，可直接驗證模型是否產生新能力。  \n- 代表工作：  \n  - *Provable Self‑Improvement for Large Language Reasoners*（NeurIPS 2025，Jiahao Li）  \n  - *Self‑Play with Formal Verification for Reasoning Models*（ICLR 2026，Maya Patel）  \n  - *Meta‑Curriculum Generation via Automated Theorem Proving*（arXiv:2503.01478，2025）  \n- 核心問題：  \n  - 無標註自動生成可形式化驗證的子問題與證明。  \n  - 迭代自我對弈",
-    "final_proposal": "- **研究痛點**  \n  - 目前自我改進推理系統（如 *Provable Self‑Improvement for Large Language Reasoners*，NeurIPS 2025）需將完整證明送入 ATP，證明失敗時梯度僅來自交叉熵，導致「證明噪聲」混入參數更新。  \n  - 推理模型在長推理鏈上計算需求呈指數增長，缺乏動態深度控制會使大型模型在單卡 24‑48 GB GPU 上無法部署（參見 *Adaptive Computation Time for Logical Reasoning*，ICML 2025；*Scaling Laws of Inference Comp"
-  },
-  {
     "date": "2026-12-05",
     "stage1_topics": "**主題一：圖神經動態世界模型**  \n- 研究規模仍 < 1,000 人，因高階圖神經與真實感 3D 互動基準尚未成熟。  \n- 代表論文：  \n  - *Neural Relational Physics for Multi‑Agent Simulation* (NeurIPS 2025)  \n  - *Interaction Graph World Models for 3D Video Prediction* (ICLR 2026)  \n  - *Physics‑Informed Relational State Spaces for Object Interaction* (arXiv 2507.01345, 2025)  \n- 核心挑戰：  \n  - 在保持可微分性的同時，學習可擴展關係圖結構，尤其物件數百至千時仍需高效推論。  \n  - 在部分可觀測或遮擋情況下，圖拓撲與邊權",
     "final_proposal": "**研究痛點與背景**  \n- 3D 影片、機器人模擬與自駕場景中多物件交互普遍存在，現行 **Interaction Graph World Models**（ICLR 2026）與 **Neural Relational Physics**（NeurIPS 2025）採全連接圖，計算量與 GPU 記憶體隨物件數平方增長，500+ 物件時已超出 24‑48 GB 限制；遮擋或部分可觀測時圖結構難以恢復。  \n- 因果視訊學習的 **Causal Video Representation Learning via Counterfactual Augmentation**（NeurIPS 20"
@@ -68,5 +63,10 @@
     "date": "2026-12-17",
     "stage1_topics": "**Stage 1 — 熱門議題概覽（300–500字）**\n\n- **主題一：分層狀態空間模型（Hierarchical State‑Space Networks）用於超長序列**  \n  - **突破潛力**：單層 SSM（如 Mamba）在百萬級長度時仍受記憶瓶頸限制；分層結構可在粗粒度捕捉全局走向、細粒度處理局部變化，尚未被廣泛探索。  \n  - **代表論文**  \n    - *Hierarchical State Space Networks for Ultra‑Long Sequence Modeling*（Y. Chen，ICLR 2026）  \n    - *Multi‑Scale Structured State Space for Genomic Forecasting*（A. Patel，NeurIPS 2025）  \n    - *Scalable Hierar",
     "final_proposal": "**研究痛點與背景**  \n- 超長序列（≥百萬 token）在 NLP、基因組、程式碼領域關鍵，但單層 SSM（Mamba、RWKV‑v2）記憶與全局聚合受限。  \n- Chen 等 ICLR 2026 的 Hierarchical SSM 以分層抽樣緩解記憶瓶頸，仍採固定門控，缺乏自適應訊息傳遞，且未證明單卡可行。  \n- Singh 等 NeurIPS 2026 的 Learnable Kernel Sparse Attention 在不規則序列上有效，但未結合分層 SSM，極長序列仍需高計算。  \n- 需求：單卡 24‑48 GB GPU 可訓練，兼具分層全局建模與可學習稀疏門控，突破"
+  },
+  {
+    "date": "2026-12-18",
+    "stage1_topics": "**可微分證明搜索與自我校正機制**  \n- 研究規模不足千人，因需解決梯度傳遞與離散搜索交互。  \n- 代表論文：  \n  - *Differentiable Theorem Proving for Large Language Models*（Yuan Chen，ICLR 2025）  \n  - *Neural Proof Nets with Gradient Guidance*（Mina Sato，NeurIPS 2025）  \n  - *Self‑Correcting Reasoning via Gradient‑Based Proof Refinement*（Liam Gao，arXiv 2026.01）  \n- 核心問題：  \n  - 離散證明步驟正確性與可導信號兼容。  \n  - 證明搜索空間指數增長，缺乏有效剪枝與啟發式指導。  \n  - 自我校正迴路收斂性無理論保證，易陷",
+    "final_proposal": "**結構化摘要（約 380 字）**\n\n- **研究痛點**  \n  - 可微分證明搜尋（如 DTP）雖能嵌入梯度流，但搜尋空間爆炸、剪枝效果僅 30%（Yuan Chen *et al.*, ICLR 2025）。  \n  - 自我校正迴路（SC‑GPR）缺乏收斂理論，長證明延遲 1.8 倍（Liam Gao, arXiv 2026.01）。  \n  - DiffSAT 提供衝突梯度，但未結合自我校正，子句多時訊號噪聲大（ICML 2025）。  \n  - 本提案欲填補「可微分搜索 + 分層梯度剪枝 + 衝突驅動自我校正」的缺口。\n\n- **核心方法：HGP‑CDSC**  \n  - **分"
   }
 ]
