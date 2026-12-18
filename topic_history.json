@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-05",
-    "stage1_topics": "**主題一：圖神經動態世界模型**  \n- 研究規模仍 < 1,000 人，因高階圖神經與真實感 3D 互動基準尚未成熟。  \n- 代表論文：  \n  - *Neural Relational Physics for Multi‑Agent Simulation* (NeurIPS 2025)  \n  - *Interaction Graph World Models for 3D Video Prediction* (ICLR 2026)  \n  - *Physics‑Informed Relational State Spaces for Object Interaction* (arXiv 2507.01345, 2025)  \n- 核心挑戰：  \n  - 在保持可微分性的同時，學習可擴展關係圖結構，尤其物件數百至千時仍需高效推論。  \n  - 在部分可觀測或遮擋情況下，圖拓撲與邊權",
-    "final_proposal": "**研究痛點與背景**  \n- 3D 影片、機器人模擬與自駕場景中多物件交互普遍存在，現行 **Interaction Graph World Models**（ICLR 2026）與 **Neural Relational Physics**（NeurIPS 2025）採全連接圖，計算量與 GPU 記憶體隨物件數平方增長，500+ 物件時已超出 24‑48 GB 限制；遮擋或部分可觀測時圖結構難以恢復。  \n- 因果視訊學習的 **Causal Video Representation Learning via Counterfactual Augmentation**（NeurIPS 20"
-  },
-  {
     "date": "2026-12-06",
     "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：任務無關的神經結構搜尋 (NAS) 在終身學習中的應用**  \n  - **問題點**：大多數終身學習方法固定結構，無法自動調整容量；搜尋空間廣闊，研究人數低於 1 k。  \n  - **代表工作**：  \n    - *Neural Architecture Search for Task‑Agnostic Continual Learning* (Yuan Liu, ICLR 2026)  \n    - *Meta‑Optimized Sparse Continual Learners* (Mina Patel, NeurIPS 2025)  \n    - *Dynamic Capacity Allocation via NAS for Lifelong Vision Tasks* (Jin‑Ho Kim, ICML 2025)",
     "final_proposal": "- **研究痛點**：終身學習在單張 24‑48 GB GPU 上，固定模型容量浪費資源；傳統 GAN 回放產生樣本偏差，難以跨域保持分布一致。  \n- **現有工作**：  \n  - *Neural Architecture Search for Task‑Agnostic Continual Learning*（ICLR 2026）證明 NAS 可自動調整容量，但搜尋成本高。  \n  - *Latent Diffusion Replay for Memory‑Efficient Continual Learning*（NeurIPS 2025）提供高品質回放，但多次迭代導致延遲，缺乏自適應"
@@ -68,5 +63,10 @@
     "date": "2026-12-18",
     "stage1_topics": "**可微分證明搜索與自我校正機制**  \n- 研究規模不足千人，因需解決梯度傳遞與離散搜索交互。  \n- 代表論文：  \n  - *Differentiable Theorem Proving for Large Language Models*（Yuan Chen，ICLR 2025）  \n  - *Neural Proof Nets with Gradient Guidance*（Mina Sato，NeurIPS 2025）  \n  - *Self‑Correcting Reasoning via Gradient‑Based Proof Refinement*（Liam Gao，arXiv 2026.01）  \n- 核心問題：  \n  - 離散證明步驟正確性與可導信號兼容。  \n  - 證明搜索空間指數增長，缺乏有效剪枝與啟發式指導。  \n  - 自我校正迴路收斂性無理論保證，易陷",
     "final_proposal": "**結構化摘要（約 380 字）**\n\n- **研究痛點**  \n  - 可微分證明搜尋（如 DTP）雖能嵌入梯度流，但搜尋空間爆炸、剪枝效果僅 30%（Yuan Chen *et al.*, ICLR 2025）。  \n  - 自我校正迴路（SC‑GPR）缺乏收斂理論，長證明延遲 1.8 倍（Liam Gao, arXiv 2026.01）。  \n  - DiffSAT 提供衝突梯度，但未結合自我校正，子句多時訊號噪聲大（ICML 2025）。  \n  - 本提案欲填補「可微分搜索 + 分層梯度剪枝 + 衝突驅動自我校正」的缺口。\n\n- **核心方法：HGP‑CDSC**  \n  - **分"
+  },
+  {
+    "date": "2026-12-19",
+    "stage1_topics": "**Stage 1 主要議題摘要（300–500字）**\n\n- **神經符號因果世界模型**  \n  - 研究人數低於千人，缺乏標準化工具鏈；高維感官輸入（如深度影像）難以自動抽取可解釋因果結構，且端到端可微分訓練仍是挑戰。  \n  - 代表論文：  \n    - *CausalWorld: Learning Causal Graphs for Embodied Agents*（NeurIPS 2025，Wei‑Li）  \n    - *Neuro‑Symbolic Causal Dynamics for Robotic Manipulation*（ICLR 2026，Ananya Patel）  \n    - *Interventional Latent Dynamics for Goal‑Conditioned Planning*（arXiv:2504.1123，2025）  \n  -",
+    "final_proposal": "**結構化摘要（約400字）**\n\n- **研究痛點**  \n  - 目前物件中心模型（CSGN、HOC‑WM）僅支援單層槽，無法表達部件‑子部件層次，導致多部件遮擋場景重建失真。  \n  - 因果世界模型（CausalWorld, NeurIPS 2025）在低維狀態下證明介入有效，但無法直接處理高維影像序列。  \n  - 缺少同時處理「層次化物件圖」、「可微分因果介入」與「長序列記憶管理」的統一框架。\n\n- **核心方法：階層因果槽圖 (HCSG)**  \n  - **雙層 Slot‑Attention**：先抽取部件槽 *P*，再在其上抽取物件槽 *O*。  \n  - **可微分因果圖*"
   }
 ]
