@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-06",
-    "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：任務無關的神經結構搜尋 (NAS) 在終身學習中的應用**  \n  - **問題點**：大多數終身學習方法固定結構，無法自動調整容量；搜尋空間廣闊，研究人數低於 1 k。  \n  - **代表工作**：  \n    - *Neural Architecture Search for Task‑Agnostic Continual Learning* (Yuan Liu, ICLR 2026)  \n    - *Meta‑Optimized Sparse Continual Learners* (Mina Patel, NeurIPS 2025)  \n    - *Dynamic Capacity Allocation via NAS for Lifelong Vision Tasks* (Jin‑Ho Kim, ICML 2025)",
-    "final_proposal": "- **研究痛點**：終身學習在單張 24‑48 GB GPU 上，固定模型容量浪費資源；傳統 GAN 回放產生樣本偏差，難以跨域保持分布一致。  \n- **現有工作**：  \n  - *Neural Architecture Search for Task‑Agnostic Continual Learning*（ICLR 2026）證明 NAS 可自動調整容量，但搜尋成本高。  \n  - *Latent Diffusion Replay for Memory‑Efficient Continual Learning*（NeurIPS 2025）提供高品質回放，但多次迭代導致延遲，缺乏自適應"
-  },
-  {
     "date": "2026-12-07",
     "stage1_topics": "**Stage 1 – 熱門議題概覽（300–500字）**\n\n- **主題一：離散流匹配於不規則時間序列的長期預測與缺失值插補**  \n  - **研究現況**：目前僅有少數團隊針對變間隔取樣序列設計離散流匹配；基準、工具尚未成熟，研究人數遠低於千人。  \n  - **代表論文**  \n    - *Discrete Flow Matching for Irregular Time Series Modeling*（Yuan Chen，ICLR 2026，arXiv:2601.01234）  \n    - *Stochastic Discrete Diffusion for Missing Data Imputation in Healthcare*（Mina Patel，NeurIPS 2025，arXiv:2509.04567）  \n    - *Temporal Graph Dis",
     "final_proposal": "**研究痛點與背景**  \n- 現代專案多檔案，錯誤常跨檔案傳播；單檔案修補模型（AST‑Diffusion、FlowMatch‑Repair）無法保證呼叫簽名一致，修補後仍會編譯失敗。  \n- 離散流匹配（Discrete Flow Matching for Irregular Time Series Modeling, ICLR 2026）證明加入時間/條件向量可提升生成穩定性，但尚未應用於程式碼跨檔案修補。  \n- 目前跨檔案一致性僅靠後處理規則，缺乏端到端可微分約束，難以擴展至大型開源專案。  \n- 主要缺陷：局部化修補、缺少條件化噪聲、計算成本高（多層 GNN+Transformer"
@@ -68,5 +63,10 @@
     "date": "2026-12-19",
     "stage1_topics": "**Stage 1 主要議題摘要（300–500字）**\n\n- **神經符號因果世界模型**  \n  - 研究人數低於千人，缺乏標準化工具鏈；高維感官輸入（如深度影像）難以自動抽取可解釋因果結構，且端到端可微分訓練仍是挑戰。  \n  - 代表論文：  \n    - *CausalWorld: Learning Causal Graphs for Embodied Agents*（NeurIPS 2025，Wei‑Li）  \n    - *Neuro‑Symbolic Causal Dynamics for Robotic Manipulation*（ICLR 2026，Ananya Patel）  \n    - *Interventional Latent Dynamics for Goal‑Conditioned Planning*（arXiv:2504.1123，2025）  \n  -",
     "final_proposal": "**結構化摘要（約400字）**\n\n- **研究痛點**  \n  - 目前物件中心模型（CSGN、HOC‑WM）僅支援單層槽，無法表達部件‑子部件層次，導致多部件遮擋場景重建失真。  \n  - 因果世界模型（CausalWorld, NeurIPS 2025）在低維狀態下證明介入有效，但無法直接處理高維影像序列。  \n  - 缺少同時處理「層次化物件圖」、「可微分因果介入」與「長序列記憶管理」的統一框架。\n\n- **核心方法：階層因果槽圖 (HCSG)**  \n  - **雙層 Slot‑Attention**：先抽取部件槽 *P*，再在其上抽取物件槽 *O*。  \n  - **可微分因果圖*"
+  },
+  {
+    "date": "2026-12-20",
+    "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：動態結構化神經ODE於終身學習**  \n  - **突破潛力**：現有終身學習多採離散層或固定參數，缺乏連續時間自動調整容量的機制。  \n  - **代表論文**：  \n    - *Adaptive Neural ODEs for Continual Learning*（Hao Wang，ICLR 2025）  \n    - *Neural Flow Continual Learner*（Sara Patel，NeurIPS 2025）  \n    - *Dynamic Capacity Neural ODEs*（Yuki Tanaka，arXiv 2025.12）  \n  - **核心技術問題**：  \n    - 保證數值穩定的同時，向量場在新任務到來時自動增長/收縮參數子空間。  \n    - 連續時間記憶機制與離散任務切換",
+    "final_proposal": "**研究痛點與創新概念**  \n- 終身強化學習需同時保留舊任務策略並快速適應新環境。  \n- 目前 *Generative Replay with Latent Diffusion for Continual Vision*（NeurIPS 2025）在高維狀態空間生成樣本多樣性不足，易產生「虛假記憶」。  \n- *Adaptive Neural ODEs for Continual Learning*（ICLR 2025）提供容量自適應，但未結合生成回放，無法即時擴增表徵空間。  \n- 本研究填補兩大缺口：① 生成樣本品質缺乏不確定性導向機制；② 模型容量在新任務到來時缺乏即時自適應。  "
   }
 ]
