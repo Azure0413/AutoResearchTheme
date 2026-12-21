@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-08",
-    "stage1_topics": "- **主題一：動態預測式推測解碼**  \n  - 目前推測解碼多用固定「教師」模型，缺乏根據上下文自適應調整教師容量與預測步長的機制，仍有大量效能空間。  \n  - 代表論文：*Adaptive Speculative Decoding with Contextual Teacher Networks*（ICLR 2026）、*Learning to Propose: Efficient Speculative Decoding via Meta‑Learned Proposal Models*（NeurIPS 2025）、*Dynamic Teacher Selection for Speculative Generation*（arXiv 2025.11.20）。  \n  - 核心問題：在不顯著增加前向傳播成本的前提下實現動態教師容量；教師與主模型切換時的穩定性與品質保證",
-    "final_proposal": "**研究痛點**  \n- 現有投機解碼多採單一或簡單教師切換，長句/多義時置信度過高或回退頻繁，吞吐量受限。  \n- *Learning to Propose*（NeurIPS 2025）仍依賴單一教師，缺乏自適應容量。  \n- *Dynamic Teacher Selection*（arXiv 2025.11.20）在 GPU 記憶體受限時難以同時載入多教師，且門檻硬式，缺少細粒度置信度融合。  \n\n**創新框架：AHTG‑LRF**  \n- **動態教師容量預測**：`capacity_net(c)` 根據上下文複雜度 `c` 決定激活 2B/6B/13B 教師。  \n- **低秩適配層 "
-  },
-  {
     "date": "2026-12-09",
     "stage1_topics": "**主題一：等變流模型於晶體結構逆向設計**  \n- 目前生成晶體結構的模型大多忽略空間等變性與週期性邊界，導致對稱性與能帶預測不可靠，研究人數不足千人。  \n- 代表論文：  \n  - *Equivariant Flow Networks for Crystal Generation*（Hao Li，ICLR 2026）  \n  - *Symmetry‑Aware Generative Models for Inorganic Materials*（Priya Natarajan，NeurIPS 2025）  \n  - *Lattice‑Conditioned Generative Modeling of Inorganic Solids*（Yoon Kim，ICML 2025）  \n- 核心技術挑戰：  \n  - 同時滿足晶格平移、旋轉、鏡像對稱並允許可變單位格尺寸。  \n  - 高維",
     "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 目前等變生成模型（*Equivariant Flow Networks for Crystal Generation*, ICLR 2026）已保證旋轉、平移、鏡像對稱，但無法同時調整單位格尺寸與直接控制材料性能（帶隙、硬度）。  \n  - *Symmetry‑Aware Diffusion for Crystals*（NeurIPS 2025）雖降低違背率，但固定格子參數導致難以直接對接高通量篩選。  \n  - 兩者皆未將可微能帶預測器嵌入生成迴路，功能指標只能後處理評估，效率低下且無性能導向收斂。\n\n- **核心方法"
@@ -68,5 +63,10 @@
     "date": "2026-12-21",
     "stage1_topics": "- **離散擴散於受約束的分子圖生成（藥物設計）**  \n  - 研究人數千人以下，缺乏統一工具與基準。  \n  - 代表論文：  \n    *Discrete Diffusion for Constrained Molecular Generation*（Yao Chen，ICLR 2025）  \n    *Graph‑Based Diffusion with Substructure Priors*（Priya Singh，NeurIPS 2025）  \n    *Property‑Aware Discrete Flow Matching for Molecule Design*（Luca Rossi，arXiv 2026‑02）  \n  - 核心問題：  \n    - 離散擴散中同時保證化學有效性（價鍵、環結構）與全局屬性（溶解度、毒性）的可微分約束投影缺失。  \n    - 高維子",
     "final_proposal": "**研究痛點與背景**  \n- 現有 AST 離散擴散（如 *AST‑Diffusion* ICML 2025、*ProgRepair‑Flow* ICLR 2026）缺乏全局結構投影與資料流一致性，可微分約束，導致長程程式 (>300 行) 生成品質急速下降。  \n- 產生約 8 % 語法錯誤與語意不一致（變數未定義、作用域錯誤）。  \n- 計算成本高，單卡 24‑48 GB GPU 只能小批次、低層數訓練，難以擴展至多語言或大規模程式庫。  \n\n**核心方法：層次式結構投影擴散 (HSPD)**  \n- **階段性投影**：每 5 步執行層次投影，將受擾 AST 重新映射到「深度‑類型‑資"
+  },
+  {
+    "date": "2026-12-22",
+    "stage1_topics": "**主題一：分層 KV 快取壓縮與動態重建**  \n- **突破潛力**：現行 KV 快取僅採單層量化或固定稀疏，缺乏跨層動態調整壓縮率及即時重建機制，難以兼顧長上下文記憶與 GPU 記憶體上限。  \n- **代表論文**：  \n  - *Hierarchical KV Cache Compression for Long‑Context LLMs*（Yuan Zhang，NeurIPS 2025）  \n  - *Adaptive Cache Rejuvenation via Sparse Probes*（Lea Kim，ICLR 2026）  \n  - *Cache‑Aware Quantization for Transformer Inference*（Ming‑Hao Lee，arXiv 2025.12345）  \n- **核心技術問題**：  \n  - 設計層間共享的壓縮編碼/解",
+    "final_proposal": "- **研究痛點**：大規模 LLM 在 32k–64k token 長上下文推理時，KV 快取記憶體呈指數增長；單層量化或固定稀疏（如 *Cache‑Aware Quantization*）無法根據層級重要度動態調整，且稀疏注意力圖多在前向一次性生成，缺乏即時內容適應。  \n- **核心方法**：結合跨層動態 KV 壓縮（AdaptiveCodec）與即時圖結構重構（RefineGraph）。AdaptiveCodec 以小型 MLP 估算層級重要度 `imp_l`，映射至壓縮比例 `r_l∈[0.2,1.0]`，對 KV 進行可逆二進位壓縮；RefineGraph 以更新後的 token "
   }
 ]
