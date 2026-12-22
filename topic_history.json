@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-09",
-    "stage1_topics": "**主題一：等變流模型於晶體結構逆向設計**  \n- 目前生成晶體結構的模型大多忽略空間等變性與週期性邊界，導致對稱性與能帶預測不可靠，研究人數不足千人。  \n- 代表論文：  \n  - *Equivariant Flow Networks for Crystal Generation*（Hao Li，ICLR 2026）  \n  - *Symmetry‑Aware Generative Models for Inorganic Materials*（Priya Natarajan，NeurIPS 2025）  \n  - *Lattice‑Conditioned Generative Modeling of Inorganic Solids*（Yoon Kim，ICML 2025）  \n- 核心技術挑戰：  \n  - 同時滿足晶格平移、旋轉、鏡像對稱並允許可變單位格尺寸。  \n  - 高維",
-    "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 目前等變生成模型（*Equivariant Flow Networks for Crystal Generation*, ICLR 2026）已保證旋轉、平移、鏡像對稱，但無法同時調整單位格尺寸與直接控制材料性能（帶隙、硬度）。  \n  - *Symmetry‑Aware Diffusion for Crystals*（NeurIPS 2025）雖降低違背率，但固定格子參數導致難以直接對接高通量篩選。  \n  - 兩者皆未將可微能帶預測器嵌入生成迴路，功能指標只能後處理評估，效率低下且無性能導向收斂。\n\n- **核心方法"
-  },
-  {
     "date": "2026-12-10",
     "stage1_topics": "**Stage 1 主要議題概覽（300–500字）**\n\n- **零樣本工具創造與自我發現**  \n  - 研究缺口：大多數工作假設工具形狀與功能已預編碼，缺少從純文字或觀察中自行構思工具的機制。  \n  - 代表論文：  \n    - *Zero‑Shot Tool Synthesis in Embodied Agents*（Ming‑Wei Chen，ICLR 2026）  \n    - *Grounded Language‑to‑Action for Novel Tool Creation*（Sara Liu，NeurIPS 2025）  \n    - *Self‑Supervised Tool Learning via Interaction Replay*（Ravi Patel，ICML 2025）  \n  - 核心技術挑戰：  \n    - 在無明確物理模擬時，從語意線索推斷",
     "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 目前零樣本工具合成（*Zero‑Shot Tool Synthesis in Embodied Agents*, ICLR 2026；*Grounded Language‑to‑Action for Novel Tool Creation*, NeurIPS 2025）僅產生單一語意映射，缺乏歧義處理與多樣合法解，導致複雜指令成功率急降。  \n  - 物理驗證多為離線模擬，成本高且不可微分，限制端到端學習。  \n  - 公開文字‑工具對僅數千筆，難以支撐深度圖生成模型的泛化。\n\n- **核心方法：MC‑DTGS（Mult"
@@ -68,5 +63,10 @@
     "date": "2026-12-22",
     "stage1_topics": "**主題一：分層 KV 快取壓縮與動態重建**  \n- **突破潛力**：現行 KV 快取僅採單層量化或固定稀疏，缺乏跨層動態調整壓縮率及即時重建機制，難以兼顧長上下文記憶與 GPU 記憶體上限。  \n- **代表論文**：  \n  - *Hierarchical KV Cache Compression for Long‑Context LLMs*（Yuan Zhang，NeurIPS 2025）  \n  - *Adaptive Cache Rejuvenation via Sparse Probes*（Lea Kim，ICLR 2026）  \n  - *Cache‑Aware Quantization for Transformer Inference*（Ming‑Hao Lee，arXiv 2025.12345）  \n- **核心技術問題**：  \n  - 設計層間共享的壓縮編碼/解",
     "final_proposal": "- **研究痛點**：大規模 LLM 在 32k–64k token 長上下文推理時，KV 快取記憶體呈指數增長；單層量化或固定稀疏（如 *Cache‑Aware Quantization*）無法根據層級重要度動態調整，且稀疏注意力圖多在前向一次性生成，缺乏即時內容適應。  \n- **核心方法**：結合跨層動態 KV 壓縮（AdaptiveCodec）與即時圖結構重構（RefineGraph）。AdaptiveCodec 以小型 MLP 估算層級重要度 `imp_l`，映射至壓縮比例 `r_l∈[0.2,1.0]`，對 KV 進行可逆二進位壓縮；RefineGraph 以更新後的 token "
+  },
+  {
+    "date": "2026-12-23",
+    "stage1_topics": "**主題一：固態電解質的主動學習與圖神經網路加速篩選**  \n- 研究人數 < 1,000，因高通量 DFT 成本與資料庫缺失，管線尚未成熟。  \n- 代表論文：  \n  - *Active Learning for Discovery of High‑Performance Solid Electrolytes*（ICML 2025）  \n  - *Graph‑Based Transferable Representations for Ionic Conductivity Prediction*（NeurIPS 2025）  \n  - *Benchmarking Multi‑Task GNNs on Solid‑State Battery Materials*（arXiv 2503.01427）  \n- 核心問題：  \n  - 少量標記樣本下同時學習結構、化學組分與晶格缺陷對離子遷移的",
+    "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 固態電解質需同時優化離子導電率、熱穩定性與機械強度；高通量 DFT 成本高，實驗速度慢。  \n  - 現有主動學習（ICML 2025）僅用單點不確定性抽樣，忽略樣本間結構相關性，收斂慢。  \n  - 圖神經網路在不同晶系與摻雜下泛化受限（NeurIPS 2025），缺乏能量‑力守恆正則化，少樣本預測不穩。\n\n- **核心方法**  \n  - **IG‑Graph‑Coreset**：在圖核子子空間計算資訊增益，貪婪挑選最具資訊價值的子圖作為 DFT 標記樣本。  \n  - **Grad‑Phys‑GNN**：多任務 G"
   }
 ]
