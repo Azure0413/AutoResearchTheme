@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-11",
-    "stage1_topics": "- **分層式內在動機的分散式多代理探索**  \n  - 目前多代理系統缺乏同時管理局部與全局探索的層次化框架，導致樣本效率低與策略多樣性不足。  \n  - 代表工作：*Hierarchical Intrinsic Motivation for Distributed Multi‑Agent Exploration* (NeurIPS 2025, Yuan Li)、*Scalable Population‑Based Curiosity with Local‑Global Reward Decomposition* (ICLR 2026, Mina Patel)、*Decentralized Hierarchical Empowerment in Cooperative RL* (arXiv 2025.12, Jae‑Hoon Kim)。  \n  - 核心問題：在不共享全部觀測時保持局部好",
-    "final_proposal": "**結構化摘要（約 400 字）**\n\n- **研究痛點**  \n  - 層次式內在獎勵方差過高，梯度不穩、樣本效率低。  \n  - 目標生成缺乏可達性保證與自適應 curriculum，尤其在高維可逆環境中難以自動構造挑戰。  \n  - 先前工作：  \n    - *Hierarchical Intrinsic Motivation for Distributed Multi‑Agent Exploration*（NeurIPS 2025）指出純 novelty 會導致梯度爆炸。  \n    - *Invertible Dynamics for Unsupervised Goal Gener"
-  },
-  {
     "date": "2026-12-12",
     "stage1_topics": "**元學習驅動的自適應專家選擇 (Meta‑MoE Routing)**  \n- **突破點**：傳統 MoE 固定 gating 不能快速適應新任務；元學習可在少量步驟內學會「選擇專家」，提升跨域遷移與少樣本效能。  \n- **代表論文**：  \n  - *Meta‑Gating Networks for Adaptive Mixture of Experts* (Jia‑Wei Liu, ICLR 2026)  \n  - *Few‑Shot Expert Selection via Gradient‑Based Meta‑Learning* (Ananya Patel, NeurIPS 2025)  \n  - *Learning to Route: Meta‑Learning for Dynamic MoE Architectures* (Rui Zhang, ICML 2025)  ",
     "final_proposal": "**結構化摘要（300–500字）**\n\n- **研究痛點**  \n  - 現有 MoE 仍以固定 gating 或單一輸入特徵 `h` 進行路由，難以在單張 24–48 GB GPU 上快速適應新任務或變動資源。  \n  - Liu 等（ICLR 2026）證明元學習可快速調整門控，但元梯度成本高、通信開銷大，僅驗證同質專家。  \n  - Sun 等（NeurIPS 2025）提出異構專家與成本感知路由，但缺乏任務條件化的快速適應機制，跨域少樣本表現不佳。  \n\n- **核心方法：TC‑MA‑HMoE**  \n  1. **Meta‑CondGate**：輕量任務編碼器產生任務嵌入 `τ`，"
@@ -68,5 +63,10 @@
     "date": "2026-12-24",
     "stage1_topics": "**主題一：自發式可操作性（Affordance）探索與自動工具形態生成**  \n- 研究規模仍 <1,000 人，缺乏端到端學習「可操作性」與「工具形態」的框架。  \n- 代表論文：  \n  - *Learning Affordances from Unstructured Interaction*（Yuan Huang，NeurIPS 2025）  \n  - *Self‑Generated Tool Morphology via Latent Dynamics*（Mina Sato，ICLR 2026）  \n  - *Affordance‑Driven Embodied Skill Discovery*（Rui Lin，ICML 2025）  \n- 核心問題：  \n  - 無先驗幾何/語義標籤時，同步推斷物體可操作性與可變形工具結構。  \n  - 交互數據稀疏、噪聲大，缺乏穩定逆向模型",
     "final_proposal": "**研究痛點與創新概念**  \n- 目標：同時判斷「物體可操作性」與「可變形工具形態」，直接產生可執行 CAD 參數。  \n- 目前代表作 AffordanceNet（NeurIPS 2025）與 MorphoDynamics（ICLR 2026）缺乏物理正則化與多解處理，導致真實機器人工具失效。  \n\n**核心方法：層次化可微分物理流形回歸（HPFAD）**  \n- **雙流編碼**：RGB‑D 與觸覺序列分別經 Conv‑Transformer，特徵逐元素相加得到 `joint_feat`。  \n- **可微分正則化流**：  \n  - `flow_encoder` → 低維 latent"
+  },
+  {
+    "date": "2026-12-25",
+    "stage1_topics": "**Stage 1 內容濃縮摘要**  \n- **主題一：預測資訊瓶頸 (Predictive Information Bottleneck) 為核心的自我監督好奇心**  \n  - 研究規模仍 < 1,000 人，缺乏成熟工具。  \n  - 代表論文：  \n    - *Predictive Information Curiosity for Model‑Based Reinforcement Learning* (ICLR 2025)  \n    - *InfoBottleneck Exploration via Latent Dynamics* (NeurIPS 2025)  \n    - *Unsupervised Skill Discovery through Predictive Coding* (arXiv 2026.0803)  \n  - 核心技術",
+    "final_proposal": "**研究痛點與背景**  \n- 目前 IB‑Explorer（NeurIPS 2025）與 PCLD（ICLR 2025）雖能提升單層 latent 探索，但缺乏跨尺度資訊捕捉，且 β 參數固定或僅依熵感測，易在資訊密度劇變時過度壓縮或放寬。  \n- Hierarchical IB‑Explorer（ICLR 2026）雖引入高層抽象，但仍使用固定 β；Dynamic IB‑Regularizer（NeurIPS 2025）僅在單層應用，缺乏跨層協同。  \n\n**核心方法：HA‑IB（Hierarchical Adaptive IB‑Explorer）**  \n- **雙層編碼**：`q_lo"
   }
 ]
