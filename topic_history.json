@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-14",
-    "stage1_topics": "**主題一：因果圖驅動的後訓練資料毒化根因分析**  \n- 目前檢測多聚焦統計異常，缺乏可追溯「因果路徑」的工具，難以在大規模 LLM 中定位少量毒化樣本。  \n- 代表研究：  \n  - *Causal Attribution of Post‑Training Data Poisoning in LLMs*（Lin Zhao，NeurIPS 2025）  \n  - *Graph‑Based Counterfactual Detection of Poisoned Tokens*（Mira Patel，ICLR 2026）  \n  - *Causal Influence Functions for Identifying Poisoned Training Subsets*（arXiv:2509.04123，2025）  \n- 核心問題：  \n  - 在不重新訓練全模型的前提下，構建可擴展",
-    "final_proposal": "**研究痛點**  \n- 大型 LLM 部署後仍易被少量隱蔽毒化樣本影響，傳統統計檢測無法給出因果路徑。  \n- 近年因果圖/反事實子圖方法（Zhao NeurIPS 2025；Patel ICLR 2026）提升召回率，但需全圖排序或大量梯度，7B‑以上模型單卡 24‑48 GB 無法承載。  \n- 指令微調後的隱性對齊漂移（Kim ICML 2025；Ruiz NeurIPS 2026）在長程上下文中產生危險回應，現有檢測僅捕捉短期不一致，缺乏即時低成本校正。\n\n**核心方法 – CSRAM**  \n- **離線稀疏子圖構建**：  \n  1. 用 Influence‑Graph（Zhao"
-  },
-  {
     "date": "2026-12-15",
     "stage1_topics": "**主題一：Neural SPDE 在湍流逆向設計**  \n- 研究人數 < 1,000，因高維 SPDE 與可微分逆向設計的數值穩定性與可擴展性尚未突破。  \n- 代表論文：  \n  - *Neural Stochastic PDEs for Turbulent Flow Modeling*（Xiao Zhang，NeurIPS 2025）  \n  - *Physics‑Guided Neural PDE Inverse Design*（Mira Patel，ICLR 2026）  \n  - *Stochastic Differential Equation Based Fluid Control*（L. Gao，arXiv 2025.12.03）  \n- 核心問題：  \n  - 高維空間中 SPDE 解的穩定性與梯度可微分性的兼顧。  \n  - 隨機場上逆向目標（如阻力最小化）的正則化",
     "final_proposal": "- **研究痛點**：現實時間序列常有不規則取樣、缺失觀測與高維結構，需同時完成精確密度估計與缺失填補。  \n- **現有缺陷**：CTNF 之自適應步長（Yuan Liu, ICML 2025）缺乏隨機缺失正則化；隨機微分方程版本（Sang‑min Kim, NeurIPS 2026）逆向求解成本過高。  \n- **提案框架**：Adaptive Stochastic Continuous Flow (AS‑CTFlow)，結合受控隨機步長、遮罩交叉熵正則與梯度驅動逆向步長縮放。  \n- **核心概念**：  \n  - 隨機調節步長 `h_t = h_t^{base} × (1 + α·|ξ"
@@ -68,5 +63,10 @@
     "date": "2026-12-27",
     "stage1_topics": "**等變神經算子（Equivariant Neural Operators）於複雜流形**  \n- **研究空白**：現有算子多針對歐氏空間，缺乏對球面、雙曲面等非平凡拓撲的等變保證。  \n- **代表工作**  \n  - *Equivariant Neural Operators for PDEs on Riemannian Manifolds*（Wei Li，NeurIPS 2025）  \n  - *Gauge‑Equivariant Neural PDE Solvers*（Ananya Patel，ICLR 2026）  \n  - *Manifold‑Equivariant Fourier Neural Operators*（arXiv:2503.04112，2025）  \n- **核心挑戰**  \n  - 在保持李群作用下的局部座標變換時，維持高頻模式的數值穩定性。  \n  - 為",
     "final_proposal": "**研究痛點**  \n- 目前空間群等變生成模型（如 *Space‑Group Equivariant Generative Networks*，ICML 2025）合法率約 78%，高頻模式失真影響能帶與穩定性預測（*Equivariant Diffusion on Lattice Symmetries*，NeurIPS 2025）。  \n- 材料發現流程缺乏「結構→性質」端到端驗證，需手動 DFT，成本高且迭代慢。  \n\n**核心方法：HSD‑SED**  \n- **階層式分解**：將 230 空間群拆為點群 `P` 與平移子群 `T`，兩階段解碼晶格參數與原子座標，投影維度減 30%。 "
+  },
+  {
+    "date": "2026-12-28",
+    "stage1_topics": "**Stage 1 摘要（300–500字）**\n\n- **主題一：去中心化水印與影響力追蹤**  \n  - 研究人數不足千人，缺乏在大型語言模型分散部署中同時保證水印不可偽造與高效影響力估計的方案。  \n  - 代表論文：  \n    *Watermark‑Based Attribution for Poisoned Large Language Models*（Yuan Lee，NeurIPS 2025）  \n    *Decentralized Influence Estimation for Massive Transformers*（Anika Patel，ICLR 2026）  \n    *Robust Model Watermarking under Adaptive Poisoning*（Jin‑Ho Kim，arXiv 2025.11）  \n  - 核心問題：  \n   ",
+    "final_proposal": "**研究痛點**  \n- 大型語言模型更新或跨組織部署時易植入隱蔽後門，現有一次性清理成本高且對高秩、分散式後門失效。  \n- 低秩子空間假設（Zhang et al., NeurIPS 2026）需全模型 SVD，千億參數成本不可接受；水印同步缺乏輕量驗證機制（Lee et al., NeurIPS 2025）。  \n\n**核心方法 – HSF‑WCIS**  \n- **層級 QR 分解**：對每個 Transformer block 權重 `W_l` 近似 QR，取前 `k` 列正交基 `Q_l`。  \n- **隨機子空間擾動**：生成正交矩陣 `R_l`，合併成擴展基 `U_l=[Q_l"
   }
 ]
