@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-15",
-    "stage1_topics": "**主題一：Neural SPDE 在湍流逆向設計**  \n- 研究人數 < 1,000，因高維 SPDE 與可微分逆向設計的數值穩定性與可擴展性尚未突破。  \n- 代表論文：  \n  - *Neural Stochastic PDEs for Turbulent Flow Modeling*（Xiao Zhang，NeurIPS 2025）  \n  - *Physics‑Guided Neural PDE Inverse Design*（Mira Patel，ICLR 2026）  \n  - *Stochastic Differential Equation Based Fluid Control*（L. Gao，arXiv 2025.12.03）  \n- 核心問題：  \n  - 高維空間中 SPDE 解的穩定性與梯度可微分性的兼顧。  \n  - 隨機場上逆向目標（如阻力最小化）的正則化",
-    "final_proposal": "- **研究痛點**：現實時間序列常有不規則取樣、缺失觀測與高維結構，需同時完成精確密度估計與缺失填補。  \n- **現有缺陷**：CTNF 之自適應步長（Yuan Liu, ICML 2025）缺乏隨機缺失正則化；隨機微分方程版本（Sang‑min Kim, NeurIPS 2026）逆向求解成本過高。  \n- **提案框架**：Adaptive Stochastic Continuous Flow (AS‑CTFlow)，結合受控隨機步長、遮罩交叉熵正則與梯度驅動逆向步長縮放。  \n- **核心概念**：  \n  - 隨機調節步長 `h_t = h_t^{base} × (1 + α·|ξ"
-  },
-  {
     "date": "2026-12-16",
     "stage1_topics": "**主題一：因果追蹤揭露大型語言模型突現行為**  \n- **研究缺口**：目前僅有少數團隊在單神經元層面做因果介入，缺乏系統化「因果追蹤」工具箱，難以直接定位負責突現功能的神經元或子網路。  \n- **代表論文**：  \n  - *Causal Mediation Analysis of Emergent Abilities in Transformers* (NeurIPS 2025)  \n  - *Counterfactual Neuron Editing for Misalignment Detection* (ICLR 2026)  \n  - *Tracing Emergent Skills via Intervention Chains* (arXiv 2025.09)  \n- **核心技術問題**：  \n  - 在不破壞模型分佈的前提下設計高效、可重複的神經元/子網路介入實驗",
     "final_proposal": "**研究痛點與背景**  \n- 大型語言模型在擴大後會出現「突現」能力，但目前只能透過手工觀察或單一神經元因果介入定位負責子網路。  \n- 主要缺陷  \n  - *Causal Mediation Analysis of Emergent Abilities in Transformers* (NeurIPS 2025)：只能在固定神經元集合上窮舉，計算成本指數級，難以擴展至百億參數模型。  \n  - *Neural Circuit Extraction via Program Synthesis* (ICML 2025)：提供形式化保證，但搜尋空間極大，僅能在小型模型上以 SAT/SMT 求"
@@ -68,5 +63,10 @@
     "date": "2026-12-28",
     "stage1_topics": "**Stage 1 摘要（300–500字）**\n\n- **主題一：去中心化水印與影響力追蹤**  \n  - 研究人數不足千人，缺乏在大型語言模型分散部署中同時保證水印不可偽造與高效影響力估計的方案。  \n  - 代表論文：  \n    *Watermark‑Based Attribution for Poisoned Large Language Models*（Yuan Lee，NeurIPS 2025）  \n    *Decentralized Influence Estimation for Massive Transformers*（Anika Patel，ICLR 2026）  \n    *Robust Model Watermarking under Adaptive Poisoning*（Jin‑Ho Kim，arXiv 2025.11）  \n  - 核心問題：  \n   ",
     "final_proposal": "**研究痛點**  \n- 大型語言模型更新或跨組織部署時易植入隱蔽後門，現有一次性清理成本高且對高秩、分散式後門失效。  \n- 低秩子空間假設（Zhang et al., NeurIPS 2026）需全模型 SVD，千億參數成本不可接受；水印同步缺乏輕量驗證機制（Lee et al., NeurIPS 2025）。  \n\n**核心方法 – HSF‑WCIS**  \n- **層級 QR 分解**：對每個 Transformer block 權重 `W_l` 近似 QR，取前 `k` 列正交基 `Q_l`。  \n- **隨機子空間擾動**：生成正交矩陣 `R_l`，合併成擴展基 `U_l=[Q_l"
+  },
+  {
+    "date": "2026-12-29",
+    "stage1_topics": "**風險感知連續時間強化學習**  \n- 研究缺口：現有方法多聚焦期望回報，未直接建模安全風險（如 CVaR）。  \n- 代表工作：  \n  - *Risk‑Sensitive Neural SDE Control for Safety‑Critical Robotics*（NeurIPS 2025，Jia Li）  \n  - *Stochastic Differential Reinforcement Learning with CVaR Constraints*（ICLR 2026，Mina Kumar）  \n  - *Adaptive Diffusion‑Based Policy Gradient for Continuous‑Time Systems*（arXiv 2503.01427，2025）  \n- 核心挑戰：  \n  - 同時保持 SDE 模擬數值穩定與風險指標低方差估計。",
+    "final_proposal": "**研究痛點與目標**  \n- 現行 CNF 在高維稀疏資料（天文密度場、科學模擬）需數千 ODE 步，GPU 24‑48 GB 容量難以滿足。  \n- Adaptive‑Step CNF（ICML 2025, Wei Zhang）減少 30‑40% 步數，但未考慮極端尾部風險。  \n- Risk‑Sensitive Neural SDE Control（NeurIPS 2025, Jia Li）已加入 CVaR 約束，卻仍以固定時間離散步長，計算成本高。  \n- **需求**：同時具備自適應步長與風險感知的 CNF，保證 CVaR 上限且計算資源可控。\n\n**核心方法 – R‑ACNF** "
   }
 ]
