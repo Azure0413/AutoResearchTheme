@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-16",
-    "stage1_topics": "**主題一：因果追蹤揭露大型語言模型突現行為**  \n- **研究缺口**：目前僅有少數團隊在單神經元層面做因果介入，缺乏系統化「因果追蹤」工具箱，難以直接定位負責突現功能的神經元或子網路。  \n- **代表論文**：  \n  - *Causal Mediation Analysis of Emergent Abilities in Transformers* (NeurIPS 2025)  \n  - *Counterfactual Neuron Editing for Misalignment Detection* (ICLR 2026)  \n  - *Tracing Emergent Skills via Intervention Chains* (arXiv 2025.09)  \n- **核心技術問題**：  \n  - 在不破壞模型分佈的前提下設計高效、可重複的神經元/子網路介入實驗",
-    "final_proposal": "**研究痛點與背景**  \n- 大型語言模型在擴大後會出現「突現」能力，但目前只能透過手工觀察或單一神經元因果介入定位負責子網路。  \n- 主要缺陷  \n  - *Causal Mediation Analysis of Emergent Abilities in Transformers* (NeurIPS 2025)：只能在固定神經元集合上窮舉，計算成本指數級，難以擴展至百億參數模型。  \n  - *Neural Circuit Extraction via Program Synthesis* (ICML 2025)：提供形式化保證，但搜尋空間極大，僅能在小型模型上以 SAT/SMT 求"
-  },
-  {
     "date": "2026-12-17",
     "stage1_topics": "**Stage 1 — 熱門議題概覽（300–500字）**\n\n- **主題一：分層狀態空間模型（Hierarchical State‑Space Networks）用於超長序列**  \n  - **突破潛力**：單層 SSM（如 Mamba）在百萬級長度時仍受記憶瓶頸限制；分層結構可在粗粒度捕捉全局走向、細粒度處理局部變化，尚未被廣泛探索。  \n  - **代表論文**  \n    - *Hierarchical State Space Networks for Ultra‑Long Sequence Modeling*（Y. Chen，ICLR 2026）  \n    - *Multi‑Scale Structured State Space for Genomic Forecasting*（A. Patel，NeurIPS 2025）  \n    - *Scalable Hierar",
     "final_proposal": "**研究痛點與背景**  \n- 超長序列（≥百萬 token）在 NLP、基因組、程式碼領域關鍵，但單層 SSM（Mamba、RWKV‑v2）記憶與全局聚合受限。  \n- Chen 等 ICLR 2026 的 Hierarchical SSM 以分層抽樣緩解記憶瓶頸，仍採固定門控，缺乏自適應訊息傳遞，且未證明單卡可行。  \n- Singh 等 NeurIPS 2026 的 Learnable Kernel Sparse Attention 在不規則序列上有效，但未結合分層 SSM，極長序列仍需高計算。  \n- 需求：單卡 24‑48 GB GPU 可訓練，兼具分層全局建模與可學習稀疏門控，突破"
@@ -68,5 +63,10 @@
     "date": "2026-12-29",
     "stage1_topics": "**風險感知連續時間強化學習**  \n- 研究缺口：現有方法多聚焦期望回報，未直接建模安全風險（如 CVaR）。  \n- 代表工作：  \n  - *Risk‑Sensitive Neural SDE Control for Safety‑Critical Robotics*（NeurIPS 2025，Jia Li）  \n  - *Stochastic Differential Reinforcement Learning with CVaR Constraints*（ICLR 2026，Mina Kumar）  \n  - *Adaptive Diffusion‑Based Policy Gradient for Continuous‑Time Systems*（arXiv 2503.01427，2025）  \n- 核心挑戰：  \n  - 同時保持 SDE 模擬數值穩定與風險指標低方差估計。",
     "final_proposal": "**研究痛點與目標**  \n- 現行 CNF 在高維稀疏資料（天文密度場、科學模擬）需數千 ODE 步，GPU 24‑48 GB 容量難以滿足。  \n- Adaptive‑Step CNF（ICML 2025, Wei Zhang）減少 30‑40% 步數，但未考慮極端尾部風險。  \n- Risk‑Sensitive Neural SDE Control（NeurIPS 2025, Jia Li）已加入 CVaR 約束，卻仍以固定時間離散步長，計算成本高。  \n- **需求**：同時具備自適應步長與風險感知的 CNF，保證 CVaR 上限且計算資源可控。\n\n**核心方法 – R‑ACNF** "
+  },
+  {
+    "date": "2026-12-30",
+    "stage1_topics": "**Stage 1 – 熱門議題精煉摘要（300–500字）**\n\n- **主題一：稀疏自編碼器驅動的模組化電路抽取**  \n  - 目前僅少數團隊嘗試利用稀疏自編碼器（Sparse Autoencoder）直接在大型模型中間層學習可解釋「模組」表示，尚未形成大規模研究社群。  \n  - 代表論文：  \n    - *Modular Autoencoders Reveal Functional Subnetworks in GPT‑4*（ICLR 2025，Emily Chen）  \n    - *Sparse Circuit Probes for Large Language Models*（NeurIPS 2025，Ravi Kumar）  \n    - *Discovering Reusable Neural Motifs via Sparse Reconstruction*（arX",
+    "final_proposal": "**研究痛點**  \n- 大型語言模型仍為「黑盒」；稀疏自編碼器（如 *Modular Autoencoders Reveal Functional Subnetworks in GPT‑4*, ICLR 2025）能抽取模組，但缺乏跨訓練階段的穩定性驗證。  \n- *Feature Drift Diagnostics for Emergent Behaviors*（arXiv 2511.0379）指出訓練過程中會出現特徵漂移，現有方法只能做事後分析，缺少即時、低成本偵測。  \n- 缺口：缺少同時抽取、驗證、動態調整模組的完整流程，且須能在單卡 24‑48 GB GPU 上實作。\n\n**核心方"
   }
 ]
