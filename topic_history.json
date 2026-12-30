@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-17",
-    "stage1_topics": "**Stage 1 — 熱門議題概覽（300–500字）**\n\n- **主題一：分層狀態空間模型（Hierarchical State‑Space Networks）用於超長序列**  \n  - **突破潛力**：單層 SSM（如 Mamba）在百萬級長度時仍受記憶瓶頸限制；分層結構可在粗粒度捕捉全局走向、細粒度處理局部變化，尚未被廣泛探索。  \n  - **代表論文**  \n    - *Hierarchical State Space Networks for Ultra‑Long Sequence Modeling*（Y. Chen，ICLR 2026）  \n    - *Multi‑Scale Structured State Space for Genomic Forecasting*（A. Patel，NeurIPS 2025）  \n    - *Scalable Hierar",
-    "final_proposal": "**研究痛點與背景**  \n- 超長序列（≥百萬 token）在 NLP、基因組、程式碼領域關鍵，但單層 SSM（Mamba、RWKV‑v2）記憶與全局聚合受限。  \n- Chen 等 ICLR 2026 的 Hierarchical SSM 以分層抽樣緩解記憶瓶頸，仍採固定門控，缺乏自適應訊息傳遞，且未證明單卡可行。  \n- Singh 等 NeurIPS 2026 的 Learnable Kernel Sparse Attention 在不規則序列上有效，但未結合分層 SSM，極長序列仍需高計算。  \n- 需求：單卡 24‑48 GB GPU 可訓練，兼具分層全局建模與可學習稀疏門控，突破"
-  },
-  {
     "date": "2026-12-18",
     "stage1_topics": "**可微分證明搜索與自我校正機制**  \n- 研究規模不足千人，因需解決梯度傳遞與離散搜索交互。  \n- 代表論文：  \n  - *Differentiable Theorem Proving for Large Language Models*（Yuan Chen，ICLR 2025）  \n  - *Neural Proof Nets with Gradient Guidance*（Mina Sato，NeurIPS 2025）  \n  - *Self‑Correcting Reasoning via Gradient‑Based Proof Refinement*（Liam Gao，arXiv 2026.01）  \n- 核心問題：  \n  - 離散證明步驟正確性與可導信號兼容。  \n  - 證明搜索空間指數增長，缺乏有效剪枝與啟發式指導。  \n  - 自我校正迴路收斂性無理論保證，易陷",
     "final_proposal": "**結構化摘要（約 380 字）**\n\n- **研究痛點**  \n  - 可微分證明搜尋（如 DTP）雖能嵌入梯度流，但搜尋空間爆炸、剪枝效果僅 30%（Yuan Chen *et al.*, ICLR 2025）。  \n  - 自我校正迴路（SC‑GPR）缺乏收斂理論，長證明延遲 1.8 倍（Liam Gao, arXiv 2026.01）。  \n  - DiffSAT 提供衝突梯度，但未結合自我校正，子句多時訊號噪聲大（ICML 2025）。  \n  - 本提案欲填補「可微分搜索 + 分層梯度剪枝 + 衝突驅動自我校正」的缺口。\n\n- **核心方法：HGP‑CDSC**  \n  - **分"
@@ -68,5 +63,10 @@
     "date": "2026-12-30",
     "stage1_topics": "**Stage 1 – 熱門議題精煉摘要（300–500字）**\n\n- **主題一：稀疏自編碼器驅動的模組化電路抽取**  \n  - 目前僅少數團隊嘗試利用稀疏自編碼器（Sparse Autoencoder）直接在大型模型中間層學習可解釋「模組」表示，尚未形成大規模研究社群。  \n  - 代表論文：  \n    - *Modular Autoencoders Reveal Functional Subnetworks in GPT‑4*（ICLR 2025，Emily Chen）  \n    - *Sparse Circuit Probes for Large Language Models*（NeurIPS 2025，Ravi Kumar）  \n    - *Discovering Reusable Neural Motifs via Sparse Reconstruction*（arX",
     "final_proposal": "**研究痛點**  \n- 大型語言模型仍為「黑盒」；稀疏自編碼器（如 *Modular Autoencoders Reveal Functional Subnetworks in GPT‑4*, ICLR 2025）能抽取模組，但缺乏跨訓練階段的穩定性驗證。  \n- *Feature Drift Diagnostics for Emergent Behaviors*（arXiv 2511.0379）指出訓練過程中會出現特徵漂移，現有方法只能做事後分析，缺少即時、低成本偵測。  \n- 缺口：缺少同時抽取、驗證、動態調整模組的完整流程，且須能在單卡 24‑48 GB GPU 上實作。\n\n**核心方"
+  },
+  {
+    "date": "2026-12-31",
+    "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：結構化稀疏狀態空間模型於圖序列**  \n  - *關鍵事實*：現有 SSM 主要針對一維序列，缺乏針對圖訊號的稀疏化機制。  \n  - *代表論文*：  \n    - *Structured State Space Graph Networks*（Wei Liu，ICLR 2025）  \n    - *Sparse State‑Space Models for Molecular Dynamics*（Ananya Patel，arXiv 2025.12）  \n    - *Graph‑Aware State Space Layers for Long‑Range Dependency Modeling*（Ravi K. Singh，NeurIPS 2025）  \n  - *核心技術問題*：設計可微分且高效的稀疏狀態轉移矩陣；稀疏化是",
+    "final_proposal": "**研究提案摘要（約 400 字）**\n\n- **研究痛點**  \n  - 目前圖神經網路在大規模、長程依賴圖序列上的計算與記憶體需求呈指數成長。  \n  - *Structured State Space Graph Networks*（Wei Liu，ICLR 2025）雖將狀態空間模型引入圖結構，但使用單一稀疏轉移矩陣，難以同時捕捉局部高頻與遠距離依賴，且在度分佈長尾圖上易產生不穩定振盪。  \n  - *DeltaNet++*（Jia‑Ho Chen，NeurIPS 2025）與 *Adaptive Gating in Delta Architectures*（Mina Lee，ICML"
   }
 ]
