@@ -1,10 +1,5 @@
 [
   {
-    "date": "2026-12-19",
-    "stage1_topics": "**Stage 1 主要議題摘要（300–500字）**\n\n- **神經符號因果世界模型**  \n  - 研究人數低於千人，缺乏標準化工具鏈；高維感官輸入（如深度影像）難以自動抽取可解釋因果結構，且端到端可微分訓練仍是挑戰。  \n  - 代表論文：  \n    - *CausalWorld: Learning Causal Graphs for Embodied Agents*（NeurIPS 2025，Wei‑Li）  \n    - *Neuro‑Symbolic Causal Dynamics for Robotic Manipulation*（ICLR 2026，Ananya Patel）  \n    - *Interventional Latent Dynamics for Goal‑Conditioned Planning*（arXiv:2504.1123，2025）  \n  -",
-    "final_proposal": "**結構化摘要（約400字）**\n\n- **研究痛點**  \n  - 目前物件中心模型（CSGN、HOC‑WM）僅支援單層槽，無法表達部件‑子部件層次，導致多部件遮擋場景重建失真。  \n  - 因果世界模型（CausalWorld, NeurIPS 2025）在低維狀態下證明介入有效，但無法直接處理高維影像序列。  \n  - 缺少同時處理「層次化物件圖」、「可微分因果介入」與「長序列記憶管理」的統一框架。\n\n- **核心方法：階層因果槽圖 (HCSG)**  \n  - **雙層 Slot‑Attention**：先抽取部件槽 *P*，再在其上抽取物件槽 *O*。  \n  - **可微分因果圖*"
-  },
-  {
     "date": "2026-12-20",
     "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：動態結構化神經ODE於終身學習**  \n  - **突破潛力**：現有終身學習多採離散層或固定參數，缺乏連續時間自動調整容量的機制。  \n  - **代表論文**：  \n    - *Adaptive Neural ODEs for Continual Learning*（Hao Wang，ICLR 2025）  \n    - *Neural Flow Continual Learner*（Sara Patel，NeurIPS 2025）  \n    - *Dynamic Capacity Neural ODEs*（Yuki Tanaka，arXiv 2025.12）  \n  - **核心技術問題**：  \n    - 保證數值穩定的同時，向量場在新任務到來時自動增長/收縮參數子空間。  \n    - 連續時間記憶機制與離散任務切換",
     "final_proposal": "**研究痛點與創新概念**  \n- 終身強化學習需同時保留舊任務策略並快速適應新環境。  \n- 目前 *Generative Replay with Latent Diffusion for Continual Vision*（NeurIPS 2025）在高維狀態空間生成樣本多樣性不足，易產生「虛假記憶」。  \n- *Adaptive Neural ODEs for Continual Learning*（ICLR 2025）提供容量自適應，但未結合生成回放，無法即時擴增表徵空間。  \n- 本研究填補兩大缺口：① 生成樣本品質缺乏不確定性導向機制；② 模型容量在新任務到來時缺乏即時自適應。  "
@@ -68,5 +63,10 @@
     "date": "2027-01-01",
     "stage1_topics": "**結構化摘要（300–500字）**\n\n- **主題一：稀疏混合狀態空間模型（Sparse‑Mixed State‑Space Models）於長序列與圖結構資料**  \n  - **研究現況**：研究人數不足千人，因大多數 SSM 只支援一維時間序列，缺乏同時處理稀疏圖訊號與超長依賴的通用框架。  \n  - **代表論文**  \n    - *Sparse‑Mixed State‑Space Networks for Graph‑Structured Sequences*（Wei Liu，ICLR 2026，arXiv:2603.01427）  \n    - *Hybrid State‑Space Graph Convolutions*（Ananya Patel，NeurIPS 2025，arXiv:2511.09845）  \n    - *Scalable Sparse State‑",
     "final_proposal": "**結構化摘要（300–500字）**\n\n- **研究痛點**  \n  - 典型長序列伴隨圖結構，傳統 SSM 只能處理一維時間序列，無法捕捉圖拓撲的稀疏長程依賴。  \n  - 近年 SMS‑Net（ICLR 2026）與 HSS‑GCN（NeurIPS 2025）雖提出圖‑時間混合框架，但仍依賴固定 top‑k 子圖或門控加權，對動態稀疏圖梯度不穩、資訊遺失。  \n  - Billion‑SSM（ICML 2025）支援超長序列分段平行，但缺乏全局子圖回饋機制，導致不同時間段子圖分布不一致。  \n  - **缺口**：需自適應、全局回饋的稀疏子圖選擇機制，保持線性時間複雜度並在圖拓撲劇變時保"
+  },
+  {
+    "date": "2027-01-02",
+    "stage1_topics": "**主題一：迴圈式自我改進 (Recursive Self‑Improvement) 與自動課程生成**  \n- 研究人數不足千人，缺乏可衡量的改進指標。  \n- 代表論文：  \n  - *Self‑Improving Language Models via Recursive Distillation*（Jia Peng，ICLR 2025）  \n  - *Autoformalizer: Bootstrapping Formal Reasoning in Large Language Models*（Mina Kwon，NeurIPS 2025）  \n  - *Meta‑Recursive Learning for Open‑Ended Skill Acquisition*（Luis Gómez，ICML 2026）  \n- 核心問題：  \n  - 如何避免循環錯誤並保證資料品質持續提升",
+    "final_proposal": "**研究痛點與背景**  \n- 現有推理資源配置缺乏可預測、可校準的理論框架。  \n  - *Inference Scaling Laws*（Sharma, NeurIPS 2025）只描述 FLOPs‑效能統計關係，無單樣本即時難度預測。  \n  - *Dynamic Activation Sparsity*（Li, ICLR 2026）稀疏門檻依賴固定激活分佈，對長程依賴與不確定度無保證。  \n  - *Predictive Compute Allocation*（Martinez, ICML 2025）以置信度早退，長尾或對抗樣本常失準。  \n- 缺少統一「自我校準」機制，需同時考量置信"
   }
 ]
